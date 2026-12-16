@@ -50,9 +50,7 @@ function calculateAnswer() {
             return;
         }
 
-        const answer = Function(
-            '"use strict"; return (' + expression + ')'
-        )();
+        const answer = evaluateExpression(expression);
 
         if (!Number.isFinite(answer)) {
             throw new Error("Invalid calculation");
