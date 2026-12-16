@@ -1,0 +1,45 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 10vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #202329;
+
+    font-family: Arial, sans-serif;
+
+    padding: 20px;
+}
+
+/*calculator body*/
+
+/*Header*/
+
+/*General button styling*/
+
+/*Number buttons*/
+
+
+/*scientific buttons*/
+
+
+/*operators*/
+
+
+/*Delete*/
+
+
+/*Equals*/
+
+
+/*Footer*/
+
+
+/*Mobile layout*/
