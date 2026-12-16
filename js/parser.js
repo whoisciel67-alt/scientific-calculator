@@ -1,11 +1,15 @@
 
 function tokenize(expression) {
     const tokens = [];
-    const pattern = /\s*([0-9]+(?:\.[0-9]*)?|\.[0-9]+|[()+\-*/^])/gy;
+    const pattern = /\s*(?:(\d+(?:\.\d*)?|\.\d+)|([a-zA-Z]+)|([()+\-*/^!,]))/y;
 
     let position = 0;
 
     while (position < expression.length) {
+        if (expression.slice(position).trim() === "") {
+            break;
+        }
+
         pattern.lastIndex = position;
         const match = pattern.exec(expression);
 
@@ -13,7 +17,7 @@ function tokenize(expression) {
             throw new Error("Invalid expression");
         }
 
-        tokens.push(match[1]);
+        tokens.push(match[1] || match[2] || match[3]);
         position = pattern.lastIndex;
     }
 
@@ -32,9 +36,9 @@ function parseExpression(tokens) {
     }
 
     function primary() {
-        if (peek() === "(") {
-            consume();
+        const token = consume();
 
+        if (token === "(") {
             const value = addSubtract();
 
             if (consume() !== ")") {
@@ -44,42 +48,77 @@ function parseExpression(tokens) {
             return value;
         }
 
-        if (peek() === "-") {
+        if (!isNaN(Number(token)) && token !== null) {
+            return Number(token);
+        }
+
+        if (/^[a-zA-Z]+$/.test(token || "")) {
+            const name = token.toLowerCase();
+
+            if (name in window.scientificConstants) {
+                return window.scientificConstants[name];
+            }
+
+            if (typeof window.scientificFunctions[name] === "function") {
+                if (consume() !== "(") {
+                    throw new Error("Function needs parentheses");
+                }
+
+                const argument = addSubtract();
+
+                if (consume() !== ")") {
+                    throw new Error("Missing closing bracket");
+                }
+
+                return window.scientificFunctions[name](argument);
+            }
+        }
+
+        throw new Error("Unexpected value");
+    }
+
+    function factorial() {
+        let value = primary();
+
+        while (peek() === "!") {
             consume();
-            return -primary();
+            value = window.scientificFunctions.factorial(value);
         }
 
-        if (peek() === "+") {
-            consume();
-            return primary();
-        }
-
-        const number = Number(consume());
-
-        if (!Number.isFinite(number)) {
-            throw new Error("Invalid number");
-        }
-
-        return number;
+        return value;
     }
 
     function power() {
-        const base = primary();
+        const base = factorial();
 
         if (peek() === "^") {
             consume();
-            return Math.pow(base, power());
+            return Math.pow(base, unary());
         }
 
         return base;
     }
 
+    function unary() {
+        if (peek() === "-") {
+            consume();
+            return -unary();
+        }
+
+        if (peek() === "+") {
+            consume();
+            return unary();
+        }
+
+        return power();
+    }
+
     function multiplyDivide() {
-        let value = power();
+        let value = unary();
 
         while (peek() === "*" || peek() === "/") {
             const operator = consume();
-            const next = power();
+            const next = unary();
 
             value = operator === "*"
                 ? value * next
@@ -111,7 +150,7 @@ function parseExpression(tokens) {
     }
 
     if (!Number.isFinite(result)) {
-        throw new Error("Invalid result");
+        throw new Error("Invalid calculation");
     }
 
     return result;
