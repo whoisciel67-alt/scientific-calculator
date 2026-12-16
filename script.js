@@ -1,57 +1,69 @@
-//get the display elements
+
+// Get the calculator display elements
 const expressionDisplay = document.getElementById("expressionDisplay");
 const resultDisplay = document.getElementById("resultDisplay");
 
-//store the current calculation
+// Store the current expression
 let expression = "";
 
-//get all calulator buttons
-const button = document.querySelectorAll("[data-value]");
+// Get all calculator buttons
+const buttons = document.querySelectorAll("[data-value]");
 
-//listen for button clicks
+// Update the expression on the screen
+function updateDisplay() {
+    expressionDisplay.textContent = expression || "0";
+}
+
+// Listen for button clicks
 buttons.forEach(function(button) {
     button.addEventListener("click", function() {
         const value = button.dataset.value;
 
-        expression += value;
+        // Delete the last character
+        if (value === "deleteButton") {
+            expression = expression.slice(0, -1);
+            updateDisplay();
+            return;
+        }
 
-        expressionDisplay.textContent = expression;
+        // Calculate the answer
+        if (value === "equalsButton") {
+            calculateAnswer();
+            return;
+        }
+
+        // Add the clicked value to the expression
+        expression += value;
+        updateDisplay();
     });
 });
 
-//delte the last character
-document.getElementById("deleteButton").addEventListener("click", function() {
-
-    expression = expression.slice(0, -1);
-
-    expressionDisplay.textContent = expression || "0";
-
-});
-
-// Calculate the answer
-document.getElementById("equalsButton").addEventListener("click", function() {
-
+// Calculate the expression
+function calculateAnswer() {
     try {
-        // This first version only supports basic arithmetic.
-        // We will replace this with our own expression parser.
-
+        // Only allow basic arithmetic for now
         if (!/^[0-9+\-*/().\s]+$/.test(expression)) {
-            throw new Error("Invalid expression");
+            throw new Error("Unsupported expression");
         }
 
-        const answer = Function('"use strict"; return (' + expression + ')')();
+        if (expression.trim() === "") {
+            return;
+        }
+
+        const answer = Function(
+            '"use strict"; return (' + expression + ')'
+        )();
 
         if (!Number.isFinite(answer)) {
             throw new Error("Invalid calculation");
         }
 
         resultDisplay.textContent = answer;
-    }
+        expression = String(answer);
+        updateDisplay();
 
-    catch (error) {
+    } catch (error) {
         resultDisplay.textContent = "Error";
-
-        console.log(error.message);
-
+        console.log(error);
     }
-});
+}
