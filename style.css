@@ -239,6 +239,17 @@ button:active {
     color: #20252b;
 }
 
+/* CLEAR */
+.clear-key {
+    background: linear-gradient(#d77b72, #a94f49);
+    color: white;
+    font-size: 12px;
+}
+
+.clear-key:hover {
+    background: linear-gradient(#e38b82, #bd5b54);
+}
+
 /* DELETE */
 
 .delete-key {
@@ -357,3 +368,12 @@ button:active {
     color: #818c97;
     font-size: 9px;
 }
+
+[data-memory] {
+    background: linear-gradient(#687d91, #465665);
+    color: white;
+    font-size: 10px;
+    height: 34px;
+}
+
+

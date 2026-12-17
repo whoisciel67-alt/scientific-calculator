@@ -6,13 +6,27 @@ let expression = "";
 
 const buttons = document.querySelectorAll("[data-value]");
 
-function updateDisplay() {
-    expressionDisplay.textContent = expression || "0";
+function updateDisplay () {
+    let displayExpression = expression
+        .replace(/sqrt\(/g, "√(")
+        .replace(/pi/g, "π")
+        .replace(/\*/g, "×")
+        .replace(/\//g, "÷")
+        .replace(/-/g, "−");
+
+    expressionDisplay.textContent = displayExpression || "0";
 }
 
 buttons.forEach(function(button) {
     button.addEventListener("click", function() {
         const value = button.dataset.value;
+
+        if (value === "clearButton") {
+            expression = "";
+            resultDisplay.textContent = "0";
+            updateDisplay();
+            return;
+        }
 
         if (value === "deleteButton") {
             expression = expression.slice(0, -1);
