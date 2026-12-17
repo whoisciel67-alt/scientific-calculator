@@ -32,12 +32,18 @@ buttons.forEach(function(button) {
 
 function calculateAnswer() {
     try {
+        const originalExpression = expression;
+
         const answer = evaluateExpression(expression);
+        const roundedAnswer = Number(answer.toPrecision(10));
 
-        resultDisplay.textContent = Number(answer.toPrecision(10));
-        expression = String(Number(answer.toPrecision(10)));
+        resultDisplay.textContent = roundedAnswer;
 
+        saveHistory(originalExpression, roundedAnswer);
+
+        expression = String(roundedAnswer);
         updateDisplay();
+
     } catch (error) {
         resultDisplay.textContent = "Error";
         console.error(error);

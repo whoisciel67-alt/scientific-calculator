@@ -211,3 +211,40 @@ button {
     cursor: pointer;
     user-select: none;
 }
+
+/*Calculator history*/
+
+.history-section {
+    margin-top: 25px;
+    padding: 15px;
+    border-top: 1px solid #aaa;
+}
+
+.history-section h2 {
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+#clearHistory {
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    cursor: pointer;
+}
+
+.history-entry {
+    padding: 10px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #ccc;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.history-entry p {
+    margin: 0;
+}
+
+.history entry small {
+    font-size: 10px;
+    opacity: 0.65;
+}
