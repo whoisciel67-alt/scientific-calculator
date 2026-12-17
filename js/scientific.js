@@ -1,13 +1,27 @@
 
-const scientificFunctions = {
-    sin: Math.sin,
-    cos: Math.cos,
-    tan: Math.tan,
+let angleMode = "DEG";
 
-    asin: Math.asin,
-    acos: Math.acos,
-    atan: Math.atan,
-    
+function toRadians(number) {
+    return angleMode === "DEG"
+        ? number * Math.PI / 180
+        : number;
+}
+
+function fromRadians(number) {
+    return angleMode === "DEG"
+        ? number * 180 / Math.PI
+        : number;
+}
+
+const scientificFunctions = {
+    sin: number => Math.sin(toRadians(number)),
+    cos: number => Math.cos(toRadians(number)),
+    tan: number => Math.tan(toRadians(number)),
+
+    asin: number => fromRadians(Math.asin(number)),
+    acos: number => fromRadians(Math.acos(number)),
+    atan: number => fromRadians(Math.atan(number)),
+
     sqrt: Math.sqrt,
     log: Math.log10,
     ln: Math.log,

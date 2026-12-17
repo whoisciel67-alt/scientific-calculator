@@ -43,3 +43,10 @@ function calculateAnswer() {
         console.error(error);
     }
 }
+
+const angleButton = document.getElementById("angleMode");
+
+angleButton.addEventListener("click", function() {
+    angleMode= angleMode === "DEG" ? "RAD" : "DEG";
+    angleButton.textContent = angleMode;
+});

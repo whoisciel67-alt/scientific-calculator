@@ -205,3 +205,9 @@ button {
         font-size: 12px;
     }
 }
+
+/*deg button*/
+#angleMode {
+    cursor: pointer;
+    user-select: none;
+}
