@@ -126,16 +126,30 @@
 
         </section>
 
-        <section class="history-section">
+        <!--HISTORY-->
+        <!--HISTORY toggle-->
+        <button id="historyToggle" class="history-toggle">
+            HISTORY <span>↗</span>
+        </button>
+        
+        <!--history backdrop-->
+        <div id="historyBackdrop" class="history-backdrop"></div>
+
+        <!--slide-out history panel-->
+        <aside id="historyPanel" class="history-panel">
             <div class="history-header">
                 <h2>CALCULATION HISTORY</h2>
-                <button id="clearHistory">CLEAR</button>
+                <button id="closeHistory" class="close-history">✕</button>
             </div>
+
+             <button id="clearHistory" class="clear-history">CLEAR HISTORY</button>
 
             <div id="historyList">
                 <p>No calculations yet.</p>
             </div>
-        </section>
+        </aside>
+
+
 
         <footer class="calculator-footer">
             <span>KL-01</span>

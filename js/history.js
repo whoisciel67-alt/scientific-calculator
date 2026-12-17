@@ -1,7 +1,18 @@
+let calculationHistory = [];
 
-let calculationHistory = JSON.parse(
-    localStorage.getItem("calculatorHistory")
-) || [];
+try {
+    calculationHistory = JSON.parse(
+        localStorage.getItem("calculatorHistory") || "[]"
+    );
+
+    if (!Array.isArray(calculationHistory)) {
+        calculationHistory = [];
+    }
+} catch (error) {
+    calculationHistory = [];
+}
+
+// SAVE CALCULATION
 
 function saveHistory(expression, result) {
     const calculation = {
@@ -12,7 +23,7 @@ function saveHistory(expression, result) {
 
     calculationHistory.unshift(calculation);
 
-    // Keep only the latest 20 calculations
+    // Keep the latest 20 calculations
     calculationHistory = calculationHistory.slice(0, 20);
 
     localStorage.setItem(
@@ -23,10 +34,15 @@ function saveHistory(expression, result) {
     displayHistory();
 }
 
+// DISPLAY HISTORY
+
 function displayHistory() {
     const historyList = document.getElementById("historyList");
 
-    if (!historyList) return;
+    if (!historyList) {
+        console.error("History list element not found!");
+        return;
+    }
 
     historyList.innerHTML = "";
 
@@ -56,6 +72,8 @@ function displayHistory() {
     });
 }
 
+// CLEAR HISTORY
+
 function clearHistory() {
     calculationHistory = [];
 
@@ -63,6 +81,8 @@ function clearHistory() {
 
     displayHistory();
 }
+
+// INITIALIZE
 
 document.addEventListener("DOMContentLoaded", function() {
     displayHistory();

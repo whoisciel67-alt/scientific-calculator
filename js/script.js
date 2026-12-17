@@ -83,3 +83,28 @@ angleButton.addEventListener("click", function() {
     angleMode = angleMode === "DEG" ? "RAD" : "DEG";
     angleButton.textContent = angleMode;
 });
+
+/* HISTORY PANEL */
+
+const historyToggle = document.getElementById("historyToggle");
+const historyPanel = document.getElementById("historyPanel");
+const historyBackdrop = document.getElementById("historyBackdrop");
+const closeHistory = document.getElementById("closeHistory");
+
+// Open history
+historyToggle.addEventListener("click", function() {
+    historyPanel.classList.add("active");
+    historyBackdrop.classList.add("active");
+});
+
+// Close history
+closeHistory.addEventListener("click", function() {
+    historyPanel.classList.remove("active");
+    historyBackdrop.classList.remove("active");
+});
+
+// Close when clicking outside
+historyBackdrop.addEventListener("click", function() {
+    historyPanel.classList.remove("active");
+    historyBackdrop.classList.remove("active");
+});
