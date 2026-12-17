@@ -159,6 +159,32 @@ body {
     letter-spacing: 2px;
 }
 
+/* MEMORY BUtTONS */
+
+.memory-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.memory-buttons button {
+    min-height: 38px;
+    border: 1px solid #555;
+    border-radius: 8px;
+    background: #454545;
+    color: #d8d8d8;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.memory-buttons button:hover {
+    background: #606060;
+    transform: translateY(-2px);
+}
+
 /* SCIENTIFIC KEYS */
 
 .function-buttons {
@@ -261,10 +287,8 @@ button:active {
 /* ENTER */
 
 .equals-key {
-    background: linear-gradient(#a9d6ae, #6eaa7b);
-    color: #172b1d;
-    font-size: 10px;
-    letter-spacing: 1px;
+    grid-column: span 4;
+    min-height: 48px;
 }
 
 /* FOOTER */
