@@ -1,98 +1,113 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KL-01</title>
+    <title>KL-01 | Scientific Graphing Calculator</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <div class="calculator">
 
-        <!--Calculator heaading-->
+<body>
+
+    <main class="calculator">
+
+        <!-- Calculator branding -->
         <header class="calculator-header">
             <div>
                 <h1>KL-01</h1>
-                <p>SCIENTIFIC CALCULATOR</p>
+                <p>SCIENTIFIC GRAPHING CALCULATOR</p>
             </div>
 
-            <span class="model-name">KL-01</span>
+            <span class="model-name">made by KL for hackclub PHANTOM</span>
         </header>
 
-        <!--Calculator screen-->
+        <!-- LCD screen -->
         <section class="screen">
-            <div class="screen-modes">
-                <span id="angleMode">DEG</span>
-                <span id="memoryIndicator"></span>
+
+            <div class="screen-top">
+                <div class="screen-modes">
+                    <span id="angleMode">DEG</span>
+                    <span id="memoryIndicator"></span>
+                </div>
+
+                <span class="battery-icon">▰</span>
             </div>
 
-            <div id="expressionDisplay">
-                0
+            <div class="screen-content">
+                <div id="expressionDisplay">0</div>
+                <div id="resultDisplay">0</div>
             </div>
-            
-            <div id="resultDisplay">
-                0
+
+            <div class="screen-footer">
+                KL-01 SYSTEM · READY
             </div>
 
         </section>
 
-        <!--Calculator buttons-->
+        <!-- Function key area -->
+        <div class="key-label">
+            SCIENTIFIC FUNCTIONS
+        </div>
+
+        <section class="function-buttons">
+
+            <button data-value="sin(">sin</button>
+            <button data-value="cos(">cos</button>
+            <button data-value="tan(">tan</button>
+            <button data-value="sqrt(">√</button>
+
+            <button data-value="^">xʸ</button>
+            <button data-value="log(">log</button>
+            <button data-value="ln(">ln</button>
+            <button data-value="!">x!</button>
+
+        </section>
+
+        <div class="key-label">
+            MAIN KEYPAD
+        </div>
+
+        <!-- Main keypad -->
         <section class="buttons">
-            <button class="fuction" data-value="sin(">sin</button>
-            <button class="fuction" data-value="cos(">cos</button>
-            <button class="fuction" data-value="tan(">tan</button>
-            <button class="fuction" data-value="sqrt(">√</button>
 
-            <button class="fuction" data-value="^">xʸ</button>
-            <button class="fuction" data-value="log(">log</button>
-            <button class="fuction" data-value="ln(">ln</button>
-            <button class="fuction" data-value="(">(</button>
-            
-            <button class="fuction" data-value=")">)</button>
-            <button class="fuction" data-value="pi">π</button>
-            <button class="fuction" data-value="e">e</button>
-            <button class="fuction" data-value="deleteButton">DEL</button>
+            <button class="function-key" data-value="(">(</button>
+            <button class="function-key" data-value=")">)</button>
+            <button class="function-key" data-value="pi">π</button>
+            <button class="delete-key" data-value="deleteButton">DEL</button>
 
-            <button class="fuction" data-value="7">7</button>
-            <button class="fuction" data-value="8">8</button>
-            <button class="fuction" data-value="9">9</button>
-            <button class="fuction" data-value="/">÷</button>
+            <button class="number-key" data-value="7">7</button>
+            <button class="number-key" data-value="8">8</button>
+            <button class="number-key" data-value="9">9</button>
+            <button class="operator-key" data-value="/">÷</button>
 
-            <button class="fuction" data-value="4">4</button>
-            <button class="fuction" data-value="5">5</button>
-            <button class="fuction" data-value="6">6</button>
-            <button class="fuction" data-value="*">×</button>
-            
-            <button class="fuction" data-value="1">1</button>
-            <button class="fuction" data-value="2">2</button>
-            <button class="fuction" data-value="3">3</button>
-            <button class="fuction" data-value="-">-</button>
+            <button class="number-key" data-value="4">4</button>
+            <button class="number-key" data-value="5">5</button>
+            <button class="number-key" data-value="6">6</button>
+            <button class="operator-key" data-value="*">×</button>
 
-            <button class="fuction" data-value="0">0</button>
-            <button class="fuction" data-value=".">.</button>
-            <button class="fuction" data-value="+">+</button>
-            <button class="fuction" data-value="equalsButton">=</button>
+            <button class="number-key" data-value="1">1</button>
+            <button class="number-key" data-value="2">2</button>
+            <button class="number-key" data-value="3">3</button>
+            <button class="operator-key" data-value="-">−</button>
+
+            <button class="number-key" data-value="0">0</button>
+            <button class="number-key" data-value=".">.</button>
+            <button class="operator-key" data-value="+">+</button>
+            <button class="equals-key" data-value="equalsButton">ENTER</button>
+
         </section>
 
-        <section class="history-section">
-            <h2>CALCULATION HISTORY</h2>
-
-            <button id="clearHistory">CLEAR HISTORY</button>
-
-            <div id="historyList">
-                <p>No calculations yet.</p>
-            </div>
-        </section>
-
-        <footer>
-            KL-01 · VERSION 1.0
+        <footer class="calculator-footer">
+            <span>KL-01</span>
+            <span>VERSION 1.0</span>
         </footer>
-    </div>
 
+    </main>
 
     <script src="js/scientific.js"></script>
     <script src="js/parser.js"></script>
-    <script src="js/history.js"></script>
     <script src="js/script.js"></script>
+
 </body>
 </html>
