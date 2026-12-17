@@ -185,25 +185,35 @@ body {
     transform: translateY(-2px);
 }
 
-/* SCIENTIFIC KEYS */
+/* SCIENTIFIC FUNCTION KEYPADS */
 
 .function-buttons {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 9px;
+    gap: 10px;
+    margin-bottom: 20px;
 }
 
 .function-buttons button {
-    height: 34px;
-
-    background: linear-gradient(#343a43, #20252c);
-    color: #d9e1e8;
-
-    border: 1px solid #171b20;
+    min-width: 0;
+    min-height: 43px;
+    padding: 6px 3px;
+    border: 1px solid #626b73;
     border-radius: 7px;
+    background: #aeb6bd;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
 
-    font-size: 11px;
-    font-weight: 600;
+.function-buttons button:hover {
+    filter: brightness(1.13);
+}
+
+.function-buttons button:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 rgba(0,0,0,0.3);
 }
 
 /* MAIN KEYPAD */

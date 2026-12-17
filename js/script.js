@@ -6,7 +6,7 @@ let expression = "";
 
 const buttons = document.querySelectorAll("[data-value]");
 
-function updateDisplay () {
+function updateDisplay() {
     let displayExpression = expression
         .replace(/sqrt\(/g, "√(")
         .replace(/pi/g, "π")
@@ -59,8 +59,8 @@ function calculateAnswer() {
         updateDisplay();
 
     } catch (error) {
-        resultDisplay.textContent = "Error";
-        console.error(error);
+        resultDisplay.textContent = error.message;
+        console.error("Calculator error:", error);
     }
 }
 
