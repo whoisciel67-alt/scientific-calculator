@@ -44,25 +44,38 @@ buttons.forEach(function(button) {
     });
 });
 
+
 function calculateAnswer() {
     try {
         const originalExpression = expression;
 
-        const answer = evaluateExpression(expression);
+        if (!originalExpression.trim()) {
+            return;
+        }
+
+        const answer = evaluateExpression(originalExpression);
+
+        if (!Number.isFinite(answer)) {
+            throw new Error("Math error");
+        }
+
         const roundedAnswer = Number(answer.toPrecision(10));
 
         resultDisplay.textContent = roundedAnswer;
 
-        saveHistory(originalExpression, roundedAnswer);
+        if (typeof saveHistory === "function") {
+            saveHistory(originalExpression, roundedAnswer);
+        }
 
         expression = String(roundedAnswer);
         updateDisplay();
 
     } catch (error) {
-        resultDisplay.textContent = error.message;
-        console.error("Calculator error:", error);
+        resultDisplay.textContent = "Error: " + error.message;
+        console.error("Calculation failed:", error);
     }
 }
+
 
 const angleButton = document.getElementById("angleMode");
 

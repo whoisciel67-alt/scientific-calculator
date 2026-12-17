@@ -1,6 +1,7 @@
 
 function tokenize(expression) {
     const pattern = /\s*(?:(\d+(?:\.\d*)?|\.\d+)|([a-zA-Z]+)|([()+\-*/^!,]))/y;
+
     const tokens = [];
     let position = 0;
 
@@ -10,7 +11,9 @@ function tokenize(expression) {
         pattern.lastIndex = position;
         const match = pattern.exec(expression);
 
-        if (!match) throw new Error("Invalid expression");
+        if (!match) {
+            throw new Error("Invalid expression");
+        }
 
         tokens.push(match[1] || match[2] || match[3]);
         position = pattern.lastIndex;
@@ -37,7 +40,10 @@ function evaluateExpression(expression) {
         while (peek() === "+" || peek() === "-") {
             const operator = consume();
             const next = term();
-            value = operator === "+" ? value + next : value - next;
+
+            value = operator === "+"
+                ? value + next
+                : value - next;
         }
 
         return value;
@@ -49,7 +55,10 @@ function evaluateExpression(expression) {
         while (peek() === "*" || peek() === "/") {
             const operator = consume();
             const next = unary();
-            value = operator === "*" ? value * next : value / next;
+
+            value = operator === "*"
+                ? value * next
+                : value / next;
         }
 
         return value;
@@ -85,6 +94,7 @@ function evaluateExpression(expression) {
 
         while (peek() === "!") {
             consume();
+
             value = scientificFunctions.factorial(value);
         }
 
@@ -93,6 +103,10 @@ function evaluateExpression(expression) {
 
     function primary() {
         const token = consume();
+
+        if (token === undefined) {
+            throw new Error("Unexpected end of expression");
+        }
 
         if (token === "(") {
             const value = expressionRule();
@@ -104,11 +118,11 @@ function evaluateExpression(expression) {
             return value;
         }
 
-        if (token === undefined) {
-            throw new Error("Unexpected end of expression");
+        if (token === ")") {
+            throw new Error("Unexpected closing bracket");
         }
 
-        if (!isNaN(Number(token)) && token.trim() !== "") {
+        if (!isNaN(Number(token))) {
             return Number(token);
         }
 
@@ -137,8 +151,12 @@ function evaluateExpression(expression) {
 
     const result = expressionRule();
 
-    if (position !== tokens.length || !Number.isFinite(result)) {
-        throw new Error("Invalid calculation");
+    if (position !== tokens.length) {
+        throw new Error("Unexpected token: " + peek());
+    }
+
+    if (!Number.isFinite(result)) {
+        throw new Error("Math error");
     }
 
     return result;
