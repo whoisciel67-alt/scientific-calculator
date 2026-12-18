@@ -23,9 +23,17 @@ if (
 } else {
 
     const graphContext = graphCanvas.getContext("2d");
+
     let zoomLevel = 25;
 
-    //graphs always use radians, regardless of calculator DEG/RAD mode.
+    let originX = graphCanvas.width / 2;
+    let originY = graphCanvas.height / 2;
+
+    let isDragging = false;
+    let lastPointerX = 0;
+    let lastPointerY = 0;
+
+    // Graphs always use radians
     function evaluateGraphExpression(expression, xValue) {
         const previousAngleMode = angleMode;
 
@@ -38,28 +46,22 @@ if (
             );
 
             return evaluateExpression(substitutedExpression);
+
         } finally {
             angleMode = previousAngleMode;
         }
     }
 
+    // Draw graph
     function drawGraph() {
 
         const expression = graphExpression.value.trim();
 
-        if (!expression) {
-            graphStatus.textContent = "Enter a function first.";
-            return;
-        }
-
         const width = graphCanvas.width;
         const height = graphCanvas.height;
 
-        const centerX = width / 2;
-        const centerY = height / 2;
-
-        // Background
         graphContext.clearRect(0, 0, width, height);
+
         graphContext.fillStyle = "#171b20";
         graphContext.fillRect(0, 0, width, height);
 
@@ -67,14 +69,17 @@ if (
         graphContext.strokeStyle = "#303943";
         graphContext.lineWidth = 1;
 
-        for (let x = 0; x <= width; x += zoomLevel) {
+        const startX = ((originX % zoomLevel) + zoomLevel) % zoomLevel;
+        const startY = ((originY % zoomLevel) + zoomLevel) % zoomLevel;
+
+        for (let x = startX; x <= width; x += zoomLevel) {
             graphContext.beginPath();
             graphContext.moveTo(x, 0);
             graphContext.lineTo(x, height);
             graphContext.stroke();
         }
 
-        for (let y = 0; y <= height; y += zoomLevel) {
+        for (let y = startY; y <= height; y += zoomLevel) {
             graphContext.beginPath();
             graphContext.moveTo(0, y);
             graphContext.lineTo(width, y);
@@ -86,47 +91,48 @@ if (
         graphContext.lineWidth = 2;
 
         graphContext.beginPath();
-        graphContext.moveTo(centerX, 0);
-        graphContext.lineTo(centerX, height);
-        graphContext.moveTo(0, centerY);
-        graphContext.lineTo(width, centerY);
+        graphContext.moveTo(originX, 0);
+        graphContext.lineTo(originX, height);
+        graphContext.moveTo(0, originY);
+        graphContext.lineTo(width, originY);
         graphContext.stroke();
 
         // Axis labels
         graphContext.fillStyle = "#ffb5eb";
         graphContext.font = "bold 13px Arial";
-        graphContext.fillText("x", width - 15, centerY - 12);
-        graphContext.fillText("y", centerX + 10, 15);
+        graphContext.fillText("x", width - 15, originY - 12);
+        graphContext.fillText("y", originX + 10, 15);
 
-        // Coordinate numbers
+        // X coordinates
         graphContext.fillStyle = "#c7cbd1";
         graphContext.font = "11px Arial";
         graphContext.textAlign = "center";
         graphContext.textBaseline = "top";
 
-        for (let x = 0; x <= width; x += zoomLevel) {
-            const value = (x - centerX) / zoomLevel;
+        for (let x = startX; x <= width; x += zoomLevel) {
+            const value = (x - originX) / zoomLevel;
 
             if (Math.abs(value) < 0.001) continue;
 
             graphContext.fillText(
                 Number(value.toFixed(2)),
                 x,
-                centerY + 5
+                originY + 5
             );
         }
 
+        // Y coordinates
         graphContext.textAlign = "right";
         graphContext.textBaseline = "middle";
 
-        for (let y = 0; y <= height; y += zoomLevel) {
-            const value = (centerY - y) / zoomLevel;
+        for (let y = startY; y <= height; y += zoomLevel) {
+            const value = (originY - y) / zoomLevel;
 
             if (Math.abs(value) < 0.001) continue;
 
             graphContext.fillText(
                 Number(value.toFixed(2)),
-                centerX - 6,
+                originX - 6,
                 y
             );
         }
@@ -134,7 +140,12 @@ if (
         // Origin
         graphContext.textAlign = "left";
         graphContext.textBaseline = "top";
-        graphContext.fillText("0", centerX + 5, centerY + 5);
+        graphContext.fillText("0", originX + 5, originY + 5);
+
+        if (!expression) {
+            graphStatus.textContent = "Enter a function to plot.";
+            return;
+        }
 
         // Plot function
         graphContext.beginPath();
@@ -142,23 +153,31 @@ if (
         graphContext.lineWidth = 2.5;
 
         let drawing = false;
+        let previousPixelY = null;
 
         for (let pixelX = 0; pixelX < width; pixelX++) {
 
-            const x = (pixelX - centerX) / zoomLevel;
+            const x = (pixelX - originX) / zoomLevel;
 
             try {
                 const y = evaluateGraphExpression(expression, x);
 
                 if (!Number.isFinite(y)) {
                     drawing = false;
+                    previousPixelY = null;
                     continue;
                 }
 
-                const pixelY = centerY - y * zoomLevel;
+                const pixelY = originY - y * zoomLevel;
 
-                if (pixelY < -height || pixelY > height * 2) {
+                if (
+                    pixelY < -height ||
+                    pixelY > height * 2 ||
+                    (previousPixelY !== null &&
+                    Math.abs(pixelY - previousPixelY) > height)
+                ) {
                     drawing = false;
+                    previousPixelY = pixelY;
                     continue;
                 }
 
@@ -168,6 +187,8 @@ if (
                 } else {
                     graphContext.lineTo(pixelX, pixelY);
                 }
+
+                previousPixelY = pixelY;
 
             } catch (error) {
                 graphStatus.textContent =
@@ -179,36 +200,123 @@ if (
         graphContext.stroke();
 
         graphStatus.textContent =
-            "Graph plotted successfully. Angle unit: radians. Zoom: " +
-            zoomLevel + " px/unit";
+            "Graph plotted. Zoom: " +
+            zoomLevel + " px/unit | Angle: RAD";
     }
 
     // Plot button
     plotButton.addEventListener("click", drawGraph);
 
-    // Enter key in graph input
     graphExpression.addEventListener("keydown", function(event) {
         if (event.key === "Enter") {
             drawGraph();
         }
     });
 
-    // Zoom in
+    // Zoom buttons
     zoomInButton.addEventListener("click", function() {
         zoomLevel = Math.min(zoomLevel * 1.25, 100);
         drawGraph();
     });
 
-    // Zoom out
     zoomOutButton.addEventListener("click", function() {
         zoomLevel = Math.max(zoomLevel / 1.25, 5);
         drawGraph();
     });
 
-    // Reset zoom
     resetZoomButton.addEventListener("click", function() {
         zoomLevel = 25;
+        originX = graphCanvas.width / 2;
+        originY = graphCanvas.height / 2;
         drawGraph();
     });
+
+    // Mouse wheel zoom around cursor
+    graphCanvas.addEventListener("wheel", function(event) {
+        event.preventDefault();
+
+        const rect = graphCanvas.getBoundingClientRect();
+
+        const pointerX =
+            (event.clientX - rect.left) *
+            (graphCanvas.width / rect.width);
+
+        const pointerY =
+            (event.clientY - rect.top) *
+            (graphCanvas.height / rect.height);
+
+        const oldZoom = zoomLevel;
+
+        const newZoom = event.deltaY < 0
+            ? Math.min(oldZoom * 1.15, 100)
+            : Math.max(oldZoom / 1.15, 5);
+
+        const ratio = newZoom / oldZoom;
+
+        originX = pointerX - (pointerX - originX) * ratio;
+        originY = pointerY - (pointerY - originY) * ratio;
+
+        zoomLevel = newZoom;
+
+        drawGraph();
+
+    }, { passive: false });
+
+    // Start dragging
+    graphCanvas.addEventListener("pointerdown", function(event) {
+        isDragging = true;
+
+        const rect = graphCanvas.getBoundingClientRect();
+
+        lastPointerX =
+            (event.clientX - rect.left) *
+            (graphCanvas.width / rect.width);
+
+        lastPointerY =
+            (event.clientY - rect.top) *
+            (graphCanvas.height / rect.height);
+
+        graphCanvas.setPointerCapture(event.pointerId);
+        graphCanvas.style.cursor = "grabbing";
+    });
+
+    // Move graph
+    graphCanvas.addEventListener("pointermove", function(event) {
+        if (!isDragging) return;
+
+        const rect = graphCanvas.getBoundingClientRect();
+
+        const pointerX =
+            (event.clientX - rect.left) *
+            (graphCanvas.width / rect.width);
+
+        const pointerY =
+            (event.clientY - rect.top) *
+            (graphCanvas.height / rect.height);
+
+        originX += pointerX - lastPointerX;
+        originY += pointerY - lastPointerY;
+
+        lastPointerX = pointerX;
+        lastPointerY = pointerY;
+
+        drawGraph();
+    });
+
+    // Stop dragging
+    function stopDragging() {
+        isDragging = false;
+        graphCanvas.style.cursor = "grab";
+    }
+
+    graphCanvas.addEventListener("pointerup", stopDragging);
+    graphCanvas.addEventListener("pointercancel", stopDragging);
+    graphCanvas.addEventListener("lostpointercapture", stopDragging);
+
+    graphCanvas.style.cursor = "grab";
+    graphCanvas.style.touchAction = "none";
+
+    // Initial graph
+    drawGraph();
 
 }
