@@ -551,3 +551,24 @@ button:active {
     color: #aeb6bd;
     font-size: 11px;
 }
+
+/* GRAPH ZOOM CONTROLS */
+
+.graph-zoom-controls {
+    display: flex;
+    gap: 7px;
+    margin-bottom: 10px;
+}
+
+.graph-zoom-controls button {
+    height: 30px;
+    min-height: 30px;
+    padding: 0 12px;
+    background: #454b55;
+    color: white;
+    font-size: 11px;
+}
+
+.graph-zoom-controls button:hover {
+    filter: brightness(1.25);
+}

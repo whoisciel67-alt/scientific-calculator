@@ -155,8 +155,20 @@
 
             <div class="graph-controls">
                 <span>y =</span>
-                <input type="text" id="graphExpression" placeholder="Enter function, e.g. x^2">
+
+                <input
+                    type="text"
+                    id="graphExpression"
+                    placeholder="Enter function, e.g. x^2"
+                >
+
                 <button id="plotGraph">PLOT</button>
+            </div>
+
+            <div class="graph-zoom-controls">
+                <button id="zoomIn" type="button">+</button>
+                <button id="zoomOut" type="button">−</button>
+                <button id="resetZoom" type="button">RESET ZOOM</button>
             </div>
 
             <canvas id="graphCanvas" width="600" height="350"></canvas>
