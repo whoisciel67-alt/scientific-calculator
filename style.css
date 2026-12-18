@@ -497,3 +497,57 @@ button:active {
         height: 38px;
     }
 }
+
+/* GRAPHING MODE */
+
+.graph-section {
+    margin-top: 18px;
+}
+
+.graph-controls {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 10px;
+}
+
+
+.graph-controls span {
+    color: #d8d8d8;
+    font-weight: bold;
+}
+
+.graph-controls input {
+    min-width: 0;
+    flex: 1;
+    height: 32px;
+    padding: 6px 9px;
+    border: 1px solid #555c65;
+    border-radius: 5px;
+    background: #171b20;
+    color: white;
+    font-family: 'Roboto Mono', monospace;
+}
+
+.graph-controls button {
+    height: 32px;
+    min-height: 32px;
+    padding: 0 10px;
+    background: #a879ce;
+    color: white;
+    font-size: 10px;
+}
+
+#graphCanvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #555c65;
+    border-radius: 7px;
+}
+
+#graphStatus {
+    margin-top: 8px;
+    color: #aeb6bd;
+    font-size: 11px;
+}

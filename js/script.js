@@ -111,25 +111,34 @@ historyBackdrop.addEventListener("click", function() {
 
 // keyboard support
 
+
 document.addEventListener("keydown", function(event) {
+
+    // Don't interfere when typing in an input field
+    if (
+        event.target.tagName === "INPUT" ||
+        event.target.tagName === "TEXTAREA"
+    ) {
+        return;
+    }
 
     const key = event.key;
 
-    //numbers and mathematical operators
-    if (/^[0-9\-*/^().]$/.test(key)) {
+    // Numbers and mathematical operators
+    if (/^[0-9+\-*/^().]$/.test(key)) {
         expression += key;
         updateDisplay();
         return;
     }
 
-    //enter = calculate
+    // Enter = calculate
     if (key === "Enter") {
         event.preventDefault();
         calculateAnswer();
         return;
     }
 
-    //backspace = delete last character
+    // Backspace = delete
     if (key === "Backspace") {
         event.preventDefault();
         expression = expression.slice(0, -1);
@@ -137,7 +146,7 @@ document.addEventListener("keydown", function(event) {
         return;
     }
 
-    //escape = clear calculator
+    // Escape = clear
     if (key === "Escape") {
         expression = "";
         resultDisplay.textContent = "0";

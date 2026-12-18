@@ -149,7 +149,20 @@
             </div>
         </aside>
 
+        <!--GRAPHING MODE-->
+        <section class="graph-section">
+            <div class="key-label">GRAPHING MODE</div>
 
+            <div class="graph-controls">
+                <span>y =</span>
+                <input type="text" id="graphExpression" placeholder="Enter function, e.g. x^2">
+                <button id="plotGraph">PLOT</button>
+            </div>
+
+            <canvas id="graphCanvas" width="600" height="350"></canvas>
+            <p id="graphStatus">Enter a function to plot.</p>
+
+        </section>
 
         <footer class="calculator-footer">
             <span>KL-01</span>
@@ -162,6 +175,7 @@
     <script src="js/parser.js"></script>
     <script src="js/history.js"></script>
     <script src="js/memory.js"></script>
+    <script src="js/graph.js"></script>
     <script src="js/script.js"></script>
 
 </body>
