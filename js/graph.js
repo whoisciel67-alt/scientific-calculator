@@ -25,6 +25,24 @@ if (
     const graphContext = graphCanvas.getContext("2d");
     let zoomLevel = 25;
 
+    //graphs always use radians, regardless of calculator DEG/RAD mode.
+    function evaluateGraphExpression(expression, xValue) {
+        const previousAngleMode = angleMode;
+
+        try {
+            angleMode = "RAD";
+
+            const substitutedExpression = expression.replace(
+                /\bx\b/gi,
+                "(" + xValue + ")"
+            );
+
+            return evaluateExpression(substitutedExpression);
+        } finally {
+            angleMode = previousAngleMode;
+        }
+    }
+
     function drawGraph() {
 
         const expression = graphExpression.value.trim();
@@ -130,12 +148,7 @@ if (
             const x = (pixelX - centerX) / zoomLevel;
 
             try {
-                const substitutedExpression = expression.replace(
-                    /\bx\b/gi,
-                    "(" + x + ")"
-                );
-
-                const y = evaluateExpression(substitutedExpression);
+                const y = evaluateGraphExpression(expression, x);
 
                 if (!Number.isFinite(y)) {
                     drawing = false;
@@ -166,7 +179,7 @@ if (
         graphContext.stroke();
 
         graphStatus.textContent =
-            "Graph plotted successfully. Zoom: " +
+            "Graph plotted successfully. Angle unit: radians. Zoom: " +
             zoomLevel + " px/unit";
     }
 
