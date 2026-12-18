@@ -34,6 +34,16 @@ function evaluateExpression(expression) {
         return tokens[position++];
     }
 
+    function startsPrimary(token) {
+        if (token === undefined) return false;
+
+        return (
+            token === "(" ||
+            !isNaN(Number(token)) ||
+            /^[a-zA-Z]+$/.test(token)
+        );
+    }
+
     function expressionRule() {
         let value = term();
 
@@ -52,13 +62,22 @@ function evaluateExpression(expression) {
     function term() {
         let value = unary();
 
-        while (peek() === "*" || peek() === "/") {
-            const operator = consume();
+        while (
+            peek() === "*" ||
+            peek() === "/" ||
+            startsPrimary(peek())
+        ) {
+            let operator = "*";
+
+            if (peek() === "*" || peek() === "/") {
+                operator = consume();
+            }
+
             const next = unary();
 
-            value = operator === "*"
-                ? value * next
-                : value / next;
+            value = operator === "/"
+                ? value / next
+                : value * next;
         }
 
         return value;
@@ -94,7 +113,6 @@ function evaluateExpression(expression) {
 
         while (peek() === "!") {
             consume();
-
             value = scientificFunctions.factorial(value);
         }
 
@@ -128,11 +146,21 @@ function evaluateExpression(expression) {
 
         const name = token.toLowerCase();
 
-        if (Object.prototype.hasOwnProperty.call(scientificConstants, name)) {
+        if (
+            Object.prototype.hasOwnProperty.call(
+                scientificConstants,
+                name
+            )
+        ) {
             return scientificConstants[name];
         }
 
-        if (Object.prototype.hasOwnProperty.call(scientificFunctions, name)) {
+        if (
+            Object.prototype.hasOwnProperty.call(
+                scientificFunctions,
+                name
+            )
+        ) {
             if (consume() !== "(") {
                 throw new Error("Function needs parentheses");
             }

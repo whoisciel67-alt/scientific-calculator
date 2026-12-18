@@ -34,6 +34,7 @@ if (
     let lastPointerY = 0;
 
     // Graphs always use radians
+
     function evaluateGraphExpression(expression, xValue) {
         const previousAngleMode = angleMode;
 
@@ -41,16 +42,25 @@ if (
             angleMode = "RAD";
 
             const substitutedExpression = expression.replace(
-                /\bx\b/gi,
+                /x/gi,
                 "(" + xValue + ")"
             );
 
-            return evaluateExpression(substitutedExpression);
+            try {
+                return evaluateExpression(substitutedExpression);
+            } catch (error) {
+                if (error.message === "Math error") {
+                    return NaN;
+                }
+
+                throw error;
+            }
 
         } finally {
             angleMode = previousAngleMode;
         }
     }
+
 
     // Draw graph
     function drawGraph() {
