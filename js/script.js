@@ -108,3 +108,39 @@ historyBackdrop.addEventListener("click", function() {
     historyPanel.classList.remove("active");
     historyBackdrop.classList.remove("active");
 });
+
+// keyboard support
+
+document.addEventListener("keydown", function(event) {
+
+    const key = event.key;
+
+    //numbers and mathematical operators
+    if (/^[0-9\-*/^().]$/.test(key)) {
+        expression += key;
+        updateDisplay();
+        return;
+    }
+
+    //enter = calculate
+    if (key === "Enter") {
+        event.preventDefault();
+        calculateAnswer();
+        return;
+    }
+
+    //backspace = delete last character
+    if (key === "Backspace") {
+        event.preventDefault();
+        expression = expression.slice(0, -1);
+        updateDisplay();
+        return;
+    }
+
+    //escape = clear calculator
+    if (key === "Escape") {
+        expression = "";
+        resultDisplay.textContent = "0";
+        updateDisplay();
+    }
+});
