@@ -313,6 +313,46 @@ if (
         drawGraph();
     });
 
+    // Display live coordinates when hovering over the graph
+    graphCanvas.addEventListener("pointermove", function(event) {
+        if (isDragging) return;
+
+        const rect = graphCanvas.getBoundingClientRect();
+
+        const pointerX =
+            (event.clientX - rect.left) *
+            (graphCanvas.width / rect.width);
+
+        const x = (pointerX - originX) / zoomLevel;
+
+        const expression = graphExpression.value.trim();
+
+        if (!expression) return;
+
+        try {
+            const y = evaluateGraphExpression(expression, x);
+
+            if (!Number.isFinite(y)) {
+                graphStatus.textContent =
+                    `x: $(x.toFixed(3)} | y: undefined`;
+                return;
+            }
+
+            graphStatus.textContent =
+            `x: ${x.toFixed(3)} | y: ${y.toFixed(3)}`;
+        } catch (error) {
+            graphStatus.textContent = "Unable to calculate coordinates."
+        }
+
+    });
+
+    // Restore graph status when mouse leaves
+    graphCanvas.addEventListener("pointerleave", function() {
+        if (!isDragging) {
+            drawGraph();
+        }
+    });
+
     // Stop dragging
     function stopDragging() {
         isDragging = false;
