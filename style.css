@@ -635,3 +635,35 @@ button:active {
     letter-spacing: 2px;
 }
 
+/* INTERSECTION FINDER */
+
+.intersection-controls {
+    margin-top: 14px;
+    padding: 14px;
+    background: #20252d;
+    border: 1px solid #39414c;
+    border-radius: 10px;
+}
+
+#findIntersections {
+    width: 100%;
+    height: 34px;
+    min-height: 34px;
+    background: #a879ce;
+    color: white;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+#findIntersections:hover {
+    background: #c18ce8;
+}
+
+#intersectionResults {
+    margin-top: 12px;
+    color: #c7cbd1;
+    font-size: 11px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+

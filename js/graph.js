@@ -1,7 +1,6 @@
 
 /* KL-01 GRAPHING ENGINE */
 
-// HTML elements
 const graphCanvas = document.getElementById("graphCanvas");
 const graphExpression = document.getElementById("graphExpression");
 const plotButton = document.getElementById("plotGraph");
@@ -26,6 +25,7 @@ if (
 ) {
     console.error("KL-01: A graphing HTML element is missing.");
 } else {
+
     const graphContext = graphCanvas.getContext("2d");
 
     let zoomLevel = 25;
@@ -39,8 +39,21 @@ if (
     let selectedPoint = null;
     let cursorPosition = null;
     let hoverPoint = null;
+    let intersectionPoints = [];
 
-    // Evaluate the graph using radians
+    // CREATE SECOND FUNCTION AND INTERSECTION CONTROLS
+    // GET EXISTING INTERSECTION ELEMENTS FROM HTML
+
+    const secondInput = document.getElementById("graphExpression2");
+
+    const intersectionButton =
+        document.getElementById("findIntersections");
+
+    const intersectionResults =
+    document.getElementById("intersectionResults");
+
+    // EVALUATE GRAPH EXPRESSIONS
+
     function evaluateGraphExpression(expression, xValue) {
         const previousAngleMode = angleMode;
 
@@ -61,12 +74,14 @@ if (
 
                 throw error;
             }
+
         } finally {
             angleMode = previousAngleMode;
         }
     }
 
-    // Convert a graph coordinate into canvas pixels
+    // CONVERT GRAPH COORDINATES TO PIXELS
+
     function graphToPixel(x, y) {
         return {
             x: originX + x * zoomLevel,
@@ -74,9 +89,96 @@ if (
         };
     }
 
-    // Draw the graph
+    // DRAW A POINT
+
+    function drawPoint(point, fillColor, outlineColor) {
+        const pixel = graphToPixel(point.x, point.y);
+
+        graphContext.beginPath();
+        graphContext.arc(pixel.x, pixel.y, 6, 0, Math.PI * 2);
+
+        graphContext.fillStyle = fillColor;
+        graphContext.fill();
+
+        graphContext.strokeStyle = outlineColor;
+        graphContext.lineWidth = 2;
+        graphContext.stroke();
+
+        graphContext.fillStyle = outlineColor;
+        graphContext.font = "bold 12px Arial";
+        graphContext.textAlign = "left";
+        graphContext.textBaseline = "alphabetic";
+
+        graphContext.fillText(
+            `(${point.x.toFixed(2)}, ${point.y.toFixed(2)})`,
+            pixel.x + 10,
+            pixel.y - 12
+        );
+    }
+
+    // PLOT ONE FUNCTION
+
+    function plotExpression(expression, color, width, height) {
+        if (!expression) return;
+
+        graphContext.beginPath();
+        graphContext.strokeStyle = color;
+        graphContext.lineWidth = 2.5;
+
+        let drawing = false;
+        let previousPixelY = null;
+
+        for (let pixelX = 0; pixelX < width; pixelX++) {
+            const x = (pixelX - originX) / zoomLevel;
+
+            try {
+                const y = evaluateGraphExpression(expression, x);
+
+                if (!Number.isFinite(y)) {
+                    drawing = false;
+                    previousPixelY = null;
+                    continue;
+                }
+
+                const pixelY = originY - y * zoomLevel;
+
+                if (
+                    pixelY < -height ||
+                    pixelY > height * 2 ||
+                    (
+                        previousPixelY !== null &&
+                        Math.abs(pixelY - previousPixelY) > height
+                    )
+                ) {
+                    drawing = false;
+                    previousPixelY = pixelY;
+                    continue;
+                }
+
+                if (!drawing) {
+                    graphContext.moveTo(pixelX, pixelY);
+                    drawing = true;
+                } else {
+                    graphContext.lineTo(pixelX, pixelY);
+                }
+
+                previousPixelY = pixelY;
+
+            } catch (error) {
+                graphStatus.textContent =
+                    "Invalid function: " + error.message;
+                return;
+            }
+        }
+
+        graphContext.stroke();
+    }
+
+    // DRAW THE GRAPH
+
     function drawGraph() {
         const expression = graphExpression.value.trim();
+        const secondExpression = secondInput.value.trim();
 
         const width = graphCanvas.width;
         const height = graphCanvas.height;
@@ -124,6 +226,7 @@ if (
         graphContext.font = "bold 13px Arial";
         graphContext.textAlign = "left";
         graphContext.textBaseline = "alphabetic";
+
         graphContext.fillText("x", width - 15, originY - 12);
         graphContext.fillText("y", originX + 10, 15);
 
@@ -161,73 +264,27 @@ if (
             );
         }
 
-        // Origin label
+        // Origin
         graphContext.textAlign = "left";
         graphContext.textBaseline = "top";
         graphContext.fillText("0", originX + 5, originY + 5);
 
-        if (!expression) {
+        if (!expression && !secondExpression) {
             graphStatus.textContent = "Enter a function to plot.";
             return;
         }
 
-        // Plot the function
-        graphContext.beginPath();
-        graphContext.strokeStyle = "#ffb5eb";
-        graphContext.lineWidth = 2.5;
+        // First function
+        plotExpression(expression, "#ffb5eb", width, height);
 
-        let drawing = false;
-        let previousPixelY = null;
+        // Second function
+        plotExpression(secondExpression, "#79c8ff", width, height);
 
-        for (let pixelX = 0; pixelX < width; pixelX++) {
-            const x = (pixelX - originX) / zoomLevel;
-
-            try {
-                const y = evaluateGraphExpression(expression, x);
-
-                if (!Number.isFinite(y)) {
-                    drawing = false;
-                    previousPixelY = null;
-                    continue;
-                }
-
-                const pixelY = originY - y * zoomLevel;
-
-                if (
-                    pixelY < -height ||
-                    pixelY > height * 2 ||
-                    (
-                        previousPixelY !== null &&
-                        Math.abs(pixelY - previousPixelY) > height
-                    )
-                ) {
-                    drawing = false;
-                    previousPixelY = pixelY;
-                    continue;
-                }
-
-                if (!drawing) {
-                    graphContext.moveTo(pixelX, pixelY);
-                    drawing = true;
-                } else {
-                    graphContext.lineTo(pixelX, pixelY);
-                }
-
-                previousPixelY = pixelY;
-            } catch (error) {
-                graphStatus.textContent =
-                    "Invalid function: " + error.message;
-                return;
-            }
-        }
-
-        graphContext.stroke();
-
-        // Draw cursor crosshair
+        // Cursor crosshair
         if (cursorPosition !== null) {
             graphContext.save();
 
-            graphContext.strokeStyle = "rgba(255, 181, 235, 0.65)";
+            graphContext.strokeStyle = "rgba(255,181,235,0.65)";
             graphContext.lineWidth = 1;
             graphContext.setLineDash([5, 5]);
 
@@ -241,51 +298,36 @@ if (
             graphContext.restore();
         }
 
-        // Draw highlighted point under the cursor
+        // Hover point
         if (hoverPoint !== null) {
             drawPoint(hoverPoint, "#ffffff", "#ffb5eb");
         }
 
-        // Draw the point selected with FIND
+        // Selected coordinate
         if (selectedPoint !== null) {
             drawPoint(selectedPoint, "#ffffff", "#ffb5eb");
         }
+
+        // Intersection points
+        intersectionPoints.forEach(point => {
+            drawPoint(point, "#ffffff", "#79c8ff");
+        });
 
         graphStatus.textContent =
             "Graph plotted. Zoom: " +
             zoomLevel + " px/unit | Angle: RAD";
     }
 
-    // Draw a highlighted coordinate point
-    function drawPoint(point, fillColor, outlineColor) {
-        const pixel = graphToPixel(point.x, point.y);
+    // PLOT BUTTON
 
-        graphContext.beginPath();
-        graphContext.arc(pixel.x, pixel.y, 6, 0, Math.PI * 2);
-        graphContext.fillStyle = fillColor;
-        graphContext.fill();
-
-        graphContext.strokeStyle = outlineColor;
-        graphContext.lineWidth = 2;
-        graphContext.stroke();
-
-        graphContext.fillStyle = outlineColor;
-        graphContext.font = "bold 12px Arial";
-        graphContext.textAlign = "left";
-        graphContext.textBaseline = "alphabetic";
-
-        graphContext.fillText(
-            `(${point.x.toFixed(2)}, ${point.y.toFixed(2)})`,
-            pixel.x + 10,
-            pixel.y - 12
-        );
-    }
-
-    // Plot button
     function plotFunction() {
         selectedPoint = null;
         hoverPoint = null;
         cursorPosition = null;
+        intersectionPoints = [];
+
+        intersectionResults.textContent =
+            "Press FIND INTERSECTIONS to calculate.";
 
         drawGraph();
     }
@@ -293,12 +335,15 @@ if (
     plotButton.addEventListener("click", plotFunction);
 
     graphExpression.addEventListener("keydown", function(event) {
-        if (event.key === "Enter") {
-            plotFunction();
-        }
+        if (event.key === "Enter") plotFunction();
     });
 
-    // Zoom buttons
+    secondInput.addEventListener("keydown", function(event) {
+        if (event.key === "Enter") plotFunction();
+    });
+
+    // ZOOM BUTTONS
+
     zoomInButton.addEventListener("click", function() {
         zoomLevel = Math.min(zoomLevel * 1.25, 100);
         drawGraph();
@@ -317,11 +362,13 @@ if (
         selectedPoint = null;
         cursorPosition = null;
         hoverPoint = null;
+        intersectionPoints = [];
 
         drawGraph();
     });
 
-    // Find Y using an entered X value
+    // FIND Y VALUE
+
     function findCoordinate() {
         if (!findXValue || !coordinateResult) return;
 
@@ -348,7 +395,6 @@ if (
 
             selectedPoint = { x, y };
 
-            // Center the selected point on the graph
             originX = graphCanvas.width / 2 - x * zoomLevel;
             originY = graphCanvas.height / 2 + y * zoomLevel;
 
@@ -356,6 +402,7 @@ if (
                 `X: ${x.toFixed(4)} | Y: ${y.toFixed(4)}`;
 
             drawGraph();
+
         } catch (error) {
             selectedPoint = null;
 
@@ -372,13 +419,141 @@ if (
 
     if (findXValue) {
         findXValue.addEventListener("keydown", function(event) {
-            if (event.key === "Enter") {
-                findCoordinate();
-            }
+            if (event.key === "Enter") findCoordinate();
         });
     }
 
-    // Mouse wheel zoom around cursor
+    // FIND INTERSECTIONS
+
+    function findIntersections() {
+        const first = graphExpression.value.trim();
+        const second = secondInput.value.trim();
+
+        if (!first || !second) {
+            intersectionResults.textContent =
+                "Please enter both functions first.";
+            return;
+        }
+
+        const minX = -originX / zoomLevel;
+        const maxX = (graphCanvas.width - originX) / zoomLevel;
+
+        const steps = 4000;
+        const foundPoints = [];
+
+        function difference(x) {
+            const y1 = evaluateGraphExpression(first, x);
+            const y2 = evaluateGraphExpression(second, x);
+
+            if (!Number.isFinite(y1) || !Number.isFinite(y2)) {
+                return NaN;
+            }
+
+            return y1 - y2;
+        }
+
+        try {
+            let previousX = minX;
+            let previousDifference = difference(previousX);
+
+            for (let i = 1; i <= steps; i++) {
+                const currentX =
+                    minX + (maxX - minX) * i / steps;
+
+                const currentDifference = difference(currentX);
+
+                if (
+                    Number.isFinite(previousDifference) &&
+                    Number.isFinite(currentDifference) &&
+                    (
+                        previousDifference === 0 ||
+                        currentDifference === 0 ||
+                        previousDifference * currentDifference < 0
+                    )
+                ) {
+                    let low = previousX;
+                    let high = currentX;
+                    let lowDifference = previousDifference;
+
+                    // Bisection method
+                    for (let j = 0; j < 50; j++) {
+                        const middle = (low + high) / 2;
+                        const middleDifference = difference(middle);
+
+                        if (!Number.isFinite(middleDifference)) break;
+
+                        if (Math.abs(middleDifference) < 0.0000001) {
+                            low = middle;
+                            high = middle;
+                            break;
+                        }
+
+                        if (lowDifference * middleDifference <= 0) {
+                            high = middle;
+                        } else {
+                            low = middle;
+                            lowDifference = middleDifference;
+                        }
+                    }
+
+                    const x = (low + high) / 2;
+                    const y1 = evaluateGraphExpression(first, x);
+                    const y2 = evaluateGraphExpression(second, x);
+
+                    if (
+                        Number.isFinite(y1) &&
+                        Number.isFinite(y2) &&
+                        Math.abs(y1 - y2) < 0.001
+                    ) {
+                        const point = {
+                            x: x,
+                            y: (y1 + y2) / 2
+                        };
+
+                        const duplicate = foundPoints.some(existing =>
+                            Math.abs(existing.x - point.x) < 0.01
+                        );
+
+                        if (!duplicate) {
+                            foundPoints.push(point);
+                        }
+                    }
+                }
+
+                previousX = currentX;
+                previousDifference = currentDifference;
+            }
+
+            intersectionPoints = foundPoints;
+
+            if (foundPoints.length === 0) {
+                intersectionResults.textContent =
+                    "No intersections found in the visible graph range. " +
+                    "Note: touching points without crossing may not be detected.";
+            } else {
+                intersectionResults.textContent =
+                    foundPoints.map((point, index) =>
+                        `${index + 1}. (${point.x.toFixed(4)}, ` +
+                        `${point.y.toFixed(4)})`
+                    ).join(" | ");
+            }
+
+            drawGraph();
+
+        } catch (error) {
+            intersectionPoints = [];
+
+            intersectionResults.textContent =
+                "Unable to calculate intersections: " + error.message;
+
+            drawGraph();
+        }
+    }
+
+    intersectionButton.addEventListener("click", findIntersections);
+
+    // MOUSE WHEEL ZOOM
+
     graphCanvas.addEventListener("wheel", function(event) {
         event.preventDefault();
 
@@ -404,10 +579,13 @@ if (
         originY = pointerY - (pointerY - originY) * ratio;
 
         zoomLevel = newZoom;
+
         drawGraph();
+
     }, { passive: false });
 
-    // Start dragging
+    // START DRAGGING
+
     graphCanvas.addEventListener("pointerdown", function(event) {
         isDragging = true;
 
@@ -425,7 +603,8 @@ if (
         graphCanvas.style.cursor = "grabbing";
     });
 
-    // Handle dragging and cursor movement
+    // DRAGGING AND CURSOR MOVEMENT
+
     graphCanvas.addEventListener("pointermove", function(event) {
         const rect = graphCanvas.getBoundingClientRect();
 
@@ -437,7 +616,6 @@ if (
             (event.clientY - rect.top) *
             (graphCanvas.height / rect.height);
 
-        // Move the graph while dragging
         if (isDragging) {
             originX += pointerX - lastPointerX;
             originY += pointerY - lastPointerY;
@@ -449,13 +627,11 @@ if (
             return;
         }
 
-        // Update crosshair
         cursorPosition = {
             x: pointerX,
             y: pointerY
         };
 
-        // Calculate the graph coordinates under the cursor
         const x = (pointerX - originX) / zoomLevel;
         const expression = graphExpression.value.trim();
 
@@ -474,6 +650,7 @@ if (
                     graphStatus.textContent =
                         `x: ${x.toFixed(3)} | y: undefined`;
                 }
+
             } catch (error) {
                 graphStatus.textContent =
                     "Unable to calculate coordinates.";
@@ -483,7 +660,8 @@ if (
         drawGraph();
     });
 
-    // Clear crosshair when cursor leaves
+    // CLEAR CROSSHAIR
+
     graphCanvas.addEventListener("pointerleave", function() {
         if (!isDragging) {
             cursorPosition = null;
@@ -492,7 +670,8 @@ if (
         }
     });
 
-    // Stop dragging
+    // STOP DRAGGING
+
     function stopDragging() {
         isDragging = false;
         graphCanvas.style.cursor = "grab";
@@ -505,6 +684,7 @@ if (
     graphCanvas.style.cursor = "grab";
     graphCanvas.style.touchAction = "none";
 
-    // Initial graph
+    // INITIAL GRAPH
+
     drawGraph();
 }
