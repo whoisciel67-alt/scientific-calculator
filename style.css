@@ -572,3 +572,66 @@ button:active {
 .graph-zoom-controls button:hover {
     filter: brightness(1.25);
 }
+
+/*COORDINATE FINDER*/
+.coordinate-input {
+    margin-top: 18px;
+    padding: 16px;
+    background: #20252d;
+    border: 1px solid #39414c;
+    border-radius: 10px;
+}
+
+.coordinate-input label {
+    margin: 17px 0 9px;
+
+    color: #9ba5af;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.coordinate-input-row span {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.coordinate-input-row input {
+    min-width: 0;
+    flex: 1;
+    height: 32px;
+    padding: 6px 9px;
+    border: 1px solid #555c65;
+    border-radius: 5px;
+    background: #171b20;
+    color: white;
+    font-family: 'Roboto Mono', monospace;
+}
+
+.coordinate-input-row input:focus {
+    border-color: #ffb5eb;
+}
+
+.coordinate-input-row button {
+    height: 32px;
+    min-height: 32px;
+    padding: 0 10px;
+    background: #a879ce;
+    color: white;
+    font-size: 10px;
+}
+
+.coordinate-input-row button:hover {
+    background: #c18ce8;
+}
+
+
+#coordinateResult {
+    margin: 17px 0 9px;
+
+    color: #9ba5af;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
