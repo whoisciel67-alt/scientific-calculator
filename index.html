@@ -22,224 +22,230 @@
             <span class="model-name">made by KL</span>
         </header>
 
-        <!-- LCD screen -->
-        <section class="screen">
+        <div class="workspace-layout">
+            <section class="calculator-column">
+                <!-- LCD screen -->
+                <section class="screen">
 
-            <div class="screen-top">
-                <div class="screen-modes">
-                    <span id="angleMode">DEG</span>
-                    <span id="memoryIndicator"></span>
+                    <div class="screen-top">
+                        <div class="screen-modes">
+                            <span id="angleMode">DEG</span>
+                            <span id="memoryIndicator"></span>
+                        </div>
+
+                        <span class="battery-icon">▰</span>
+                    </div>
+
+                    <div class="screen-content">
+                        <div id="expressionDisplay">0</div>
+                        <div id="resultDisplay">0</div>
+                    </div>
+
+                    <div class="screen-footer">
+                        KL-01 SYSTEM · READY
+                    </div>
+
+                </section>
+
+                <!-- Function key area -->
+                <div class="key-label">
+                    SCIENTIFIC FUNCTIONS
                 </div>
 
-                <span class="battery-icon">▰</span>
-            </div>
+                <section class="function-buttons">
+                    <!--Trigonometry-->
+                    <button class="function-key" data-value="sin(">sin</button>
+                    <button class="function-key" data-value="cos(">cos</button>
+                    <button class="function-key" data-value="tan(">tan</button>
+                    <button class="function-key" data-value="sqrt(">√</button>
 
-            <div class="screen-content">
-                <div id="expressionDisplay">0</div>
-                <div id="resultDisplay">0</div>
-            </div>
+                    <!--Inverse trigonometry-->
+                    <button class="function-key" data-value="asin(">sin⁻¹</button>
+                    <button class="function-key" data-value="acos(">cos⁻¹</button>
+                    <button class="function-key" data-value="atan(">tan⁻¹</button>
+                    <button class="function-key" data-value="abs(">abs</button>
 
-            <div class="screen-footer">
-                KL-01 SYSTEM · READY
-            </div>
+                    <!--Scientific operations-->
+                    <button class="function-key" data-value="^">xʸ</button>
+                    <button class="function-key" data-value="log(">log</button>
+                    <button class="function-key" data-value="ln(">ln</button>
+                    <button class="function-key" data-value="!(">x!</button>
 
-        </section>
+                    <!--Mathematical constants-->
+                    <button class="function-key" data-value="pi">π</button>
+                    <button class="function-key" data-value="e">e</button>
+                </section>
 
-        <!-- Function key area -->
-        <div class="key-label">
-            SCIENTIFIC FUNCTIONS
-        </div>
+                <!--Memory controls-->
 
-        <section class="function-buttons">
-            <!--Trigonometry-->
-            <button class="function-key" data-value="sin(">sin</button>
-            <button class="function-key" data-value="cos(">cos</button>
-            <button class="function-key" data-value="tan(">tan</button>
-            <button class="function-key" data-value="sqrt(">√</button>
+                <div class="key-label">MEMORY</div>
 
-            <!--Inverse trigonometry-->
-            <button class="function-key" data-value="asin(">sin⁻¹</button>
-            <button class="function-key" data-value="acos(">cos⁻¹</button>
-            <button class="function-key" data-value="atan(">tan⁻¹</button>
-            <button class="function-key" data-value="abs(">abs</button>
+                <section class="memory-buttons">
+                    <button data-memory="MC">MC</button>
+                    <button data-memory="MR">MR</button>
+                    <button data-memory="M+">M+</button>
+                    <button data-memory="M-">M-</button>
+                </section>
 
-            <!--Scientific operations-->
-            <button class="function-key" data-value="^">xʸ</button>
-            <button class="function-key" data-value="log(">log</button>
-            <button class="function-key" data-value="ln(">ln</button>
-            <button class="function-key" data-value="!(">x!</button>
+                <!--Main keypad-->
+                <div class="key-label">MAIN KEYPAD</div>
 
-            <!--Mathematical constants-->
-            <button class="function-key" data-value="pi">π</button>
-            <button class="function-key" data-value="e">e</button>
-        </section>
+                <!-- Main keypad -->
+                <section class="buttons">
 
-        <!--Memory controls-->
+                    <!--Row 1-->
+                    <button class="clear-key" data-value="clearButton">AC</button>
+                    <button class="function-key" data-value="("> ( </button>
+                    <button class="function-key" data-value=")"> ) </button>
+                    <button class="delete-key" data-value="deleteButton">DEL</button>
+                    
+                    <!--Row 2-->
+                    <button class="number-key" data-value="7">7</button>
+                    <button class="number-key" data-value="8">8</button>
+                    <button class="number-key" data-value="9">9</button>
+                    <button class="operator-key" data-value="/">÷</button>
 
-        <div class="key-label">MEMORY</div>
+                    <!--Row 3-->
+                    <button class="number-key" data-value="4">4</button>
+                    <button class="number-key" data-value="5">5</button>
+                    <button class="number-key" data-value="6">6</button>
+                    <button class="operator-key" data-value="*">×</button>
 
-        <section class="memory-buttons">
-            <button data-memory="MC">MC</button>
-            <button data-memory="MR">MR</button>
-            <button data-memory="M+">M+</button>
-            <button data-memory="M-">M-</button>
-        </section>
+                    <!--Row 4-->
+                    <button class="number-key" data-value="1">1</button>
+                    <button class="number-key" data-value="2">2</button>
+                    <button class="number-key" data-value="3">3</button>
+                    <button class="operator-key" data-value="-">−</button>
 
-        <!--Main keypad-->
-        <div class="key-label">MAIN KEYPAD</div>
+                    <!--Row 5-->
+                    <button class="function-key" data-value="pi">π</button>
+                    <button class="number-key" data-value="0">0</button>
+                    <button class="number-key" data-value=".">.</button>
+                    <button class="operator-key" data-value="+">+</button>
 
-        <!-- Main keypad -->
-        <section class="buttons">
+                    <!--Row 6-->
+                    <button class="equals-key" data-value="equalsButton">ENTER</button>
 
-            <!--Row 1-->
-            <button class="clear-key" data-value="clearButton">AC</button>
-            <button class="function-key" data-value="("> ( </button>
-            <button class="function-key" data-value=")"> ) </button>
-            <button class="delete-key" data-value="deleteButton">DEL</button>
+                </section>
+
+                <!--HISTORY-->
+                <!--HISTORY toggle-->
+                <button id="historyToggle" class="history-toggle">
+                    HISTORY <span>↗</span>
+                </button>
+                
+                <!--history backdrop-->
+                <div id="historyBackdrop" class="history-backdrop"></div>
+
+                <!--slide-out history panel-->
+                <aside id="historyPanel" class="history-panel">
+                    <div class="history-header">
+                        <h2>CALCULATION HISTORY</h2>
+                        <button id="closeHistory" class="close-history">✕</button>
+                    </div>
+
+                    <button id="clearHistory" class="clear-history">CLEAR HISTORY</button>
+
+                    <div id="historyList">
+                        <p>No calculations yet.</p>
+                    </div>
+                </aside>             
+                </section>
             
-            <!--Row 2-->
-            <button class="number-key" data-value="7">7</button>
-            <button class="number-key" data-value="8">8</button>
-            <button class="number-key" data-value="9">9</button>
-            <button class="operator-key" data-value="/">÷</button>
+            <section class="workspace-column">
+                <!--GRAPHING MODE-->
+                <section class="graph-section">
+                    <div class="key-label">GRAPHING MODE</div>
 
-            <!--Row 3-->
-            <button class="number-key" data-value="4">4</button>
-            <button class="number-key" data-value="5">5</button>
-            <button class="number-key" data-value="6">6</button>
-            <button class="operator-key" data-value="*">×</button>
+                    <div class="graph-controls">
+                        <span>y₁ =</span>
+                        <input
+                            type="text"
+                            id="graphExpression"
+                            placeholder="First function, e.g. x^2"
+                        >
+                    </div>
 
-            <!--Row 4-->
-            <button class="number-key" data-value="1">1</button>
-            <button class="number-key" data-value="2">2</button>
-            <button class="number-key" data-value="3">3</button>
-            <button class="operator-key" data-value="-">−</button>
+                    <div class="graph-controls">
+                        <span>y₂ =</span>
+                        <input
+                            type="text"
+                            id="graphExpression2"
+                            placeholder="Second function, e.g. 2x + 3"
+                        >
+                        <button id="plotGraph" type="button">PLOT</button>
+                    </div>
 
-            <!--Row 5-->
-            <button class="function-key" data-value="pi">π</button>
-            <button class="number-key" data-value="0">0</button>
-            <button class="number-key" data-value=".">.</button>
-            <button class="operator-key" data-value="+">+</button>
+                    <div class="graph-zoom-controls">
+                        <button id="zoomIn" type="button">+</button>
+                        <button id="zoomOut" type="button">−</button>
+                        <button id="resetZoom" type="button">RESET ZOOM</button>
+                    </div>
 
-            <!--Row 6-->
-            <button class="equals-key" data-value="equalsButton">ENTER</button>
+                    <div class="intersection-controls">
+                        <button id="findIntersections" type="button">
+                            FIND INTERSECTIONS
+                        </button>
+                        <p id="intersectionResults">
+                            Enter two functions to find their intersections.
+                        </p>
+                    </div>
 
-        </section>
+                    <canvas id="graphCanvas" width="600" height="350"></canvas>
+                    <p id="graphStatus">Enter a function to plot.</p>
 
-        <!--HISTORY-->
-        <!--HISTORY toggle-->
-        <button id="historyToggle" class="history-toggle">
-            HISTORY <span>↗</span>
-        </button>
-        
-        <!--history backdrop-->
-        <div id="historyBackdrop" class="history-backdrop"></div>
+                </section>
 
-        <!--slide-out history panel-->
-        <aside id="historyPanel" class="history-panel">
-            <div class="history-header">
-                <h2>CALCULATION HISTORY</h2>
-                <button id="closeHistory" class="close-history">✕</button>
-            </div>
+                <div class="coordinate-input">
+                    <label for="findXValue">FIND Y VALUE</label>
 
-             <button id="clearHistory" class="clear-history">CLEAR HISTORY</button>
+                    <div class="coordinate-input-row">
+                        <span>x =</span>
+                        <input type="number" id="findXValue" placeholder="Enter an x value" step="any">
 
-            <div id="historyList">
-                <p>No calculations yet.</p>
-            </div>
-        </aside>
+                        <button id="findPointButton" type="button">
+                            FIND
+                        </button>
+                    </div>
 
-        <!--GRAPHING MODE-->
-        <section class="graph-section">
-            <div class="key-label">GRAPHING MODE</div>
+                    <p id="coordinateResult">
+                        Enter an x value to find its coordinates.
+                    </p>
+                </div>
 
-            <div class="graph-controls">
-                <span>y₁ =</span>
-                <input
-                    type="text"
-                    id="graphExpression"
-                    placeholder="First function, e.g. x^2"
-                >
-            </div>
+                <!--TABLE OF VALUES-->
+                <section class="value-table-section">
+                    <div class="key-label">TABLE OF VALUES</div>
 
-            <div class="graph-controls">
-                <span>y₂ =</span>
-                <input
-                    type="text"
-                    id="graphExpression2"
-                    placeholder="Second function, e.g. 2x + 3"
-                >
-                <button id="plotGraph" type="button">PLOT</button>
-            </div>
+                    <div class="table-settings">
+                        <label for="tableStart">START X</label>
+                        <input type="number" id="tableStart" value="-5">
 
-            <div class="graph-zoom-controls">
-                <button id="zoomIn" type="button">+</button>
-                <button id="zoomOut" type="button">−</button>
-                <button id="resetZoom" type="button">RESET ZOOM</button>
-            </div>
+                        <label for="tableEnd">END X</label>
+                        <input type="number" id="tableEnd" value="5">
 
-            <div class="intersection-controls">
-                <button id="findIntersections" type="button">
-                    FIND INTERSECTIONS
-                </button>
-                <p id="intersectionResults">
-                    Enter two functions to find their intersections.
-                </p>
-            </div>
+                        <button id="generateTable" type="button">GENERATE TABLE</button>
+                    </div>
 
-            <canvas id="graphCanvas" width="600" height="350"></canvas>
-            <p id="graphStatus">Enter a function to plot.</p>
-
-        </section>
-
-        <div class="coordinate-input">
-            <label for="findXValue">FIND Y VALUE</label>
-
-            <div class="coordinate-input-row">
-                <span>x =</span>
-                <input type="number" id="findXValue" placeholder="Enter an x value" step="any">
-
-                <button id="findPointButton" type="button">
-                    FIND
-                </button>
-            </div>
-
-            <p id="coordinateResult">
-                Enter an x value to find its coordinates.
-            </p>
+                    <div class="value-table-wrapper">
+                        <table id="valueTable">
+                            <thead>
+                                <tr>
+                                    <th>X</th>
+                                    <th>Y₁</th>
+                                    <th>Y₂</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="3">Generate a table to see values</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </section>
         </div>
-
-        <!--TABLE OF VALUES-->
-        <section class="value-table-section">
-            <div class="key-label">TABLE OF VALUES</div>
-
-            <div class="table-settings">
-                <label for="tableStart">START X</label>
-                <input type="number" id="tableStart" value="-5">
-
-                <label for="tableEnd">END X</label>
-                <input type="number" id="tableEnd" value="5">
-
-                <button id="generateTable" type="button">GENERATE TABLE</button>
-            </div>
-
-            <div class="value-table-wrapper">
-                <table id="valueTable">
-                    <thead>
-                        <tr>
-                            <th>X</th>
-                            <th>Y₁</th>
-                            <th>Y₂</th>
-                        </tr>
-                    </thead>
-                    <body>
-                        <tr>
-                            <td colspan="3">Generate a table to see values</td>
-                        </tr>
-                    </body>
-                </table>
-            </div>
-        </section>
 
         <footer class="calculator-footer">
             <span>KL-01</span>

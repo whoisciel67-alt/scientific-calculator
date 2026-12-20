@@ -11,34 +11,23 @@ body {
     min-height: 100vh;
     display: flex;
     justify-content: center;
-    align-items: center;
-    padding: 30px 15px;
-
-    background:
-        radial-gradient(circle at top, #343a43, #15181d 75%);
-
+    align-items: flex-start;
+    padding: 35px 15px;
+    background: radial-gradient(circle at top, #343a43, #15181d 75%);
     font-family: 'Inter', sans-serif;
 }
 
-/* CALCULATOR BODY */
+/* MAIN CALCULATOR CONTAINER */
 
 .calculator {
-    width: 390px;
-    max-width: 100%;
-    padding: 16px 17px 214px;
-
-    background: linear-gradient(
-        145deg,
-        #444a52,
-        #292e35 65%,
-        #20242a
-    );
-
+    width: min(850px, 94vw);
+    max-width: 850px;
+    padding: 22px;
+    background: linear-gradient(145deg, #444a52, #292e35 65%, #20242a);
     border: 2px solid #555c65;
     border-radius: 26px;
-
     box-shadow:
-        0 25px 60px rgba(0, 0, 0, 0.55),
+        0 25px 60px rgba(0,0,0,0.55),
         inset 2px 2px 5px rgba(255,255,255,0.08),
         inset -2px -2px 5px rgba(0,0,0,0.3);
 }
@@ -49,9 +38,8 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-
     color: #f4f5f6;
-    margin-bottom: 20px;
+    margin-bottom: 22px;
 }
 
 .calculator-header h1 {
@@ -73,23 +61,37 @@ body {
     letter-spacing: 1px;
 }
 
+/* TWO SEPARATE WORKSPACE PANELS */
+
+.workspace-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-items: start;
+}
+
+.calculator-column,
+.workspace-column {
+    min-width: 0;
+    padding: 18px;
+    background: rgba(20,24,30,0.38);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 15px;
+}
+
 /* LCD SCREEN */
 
 .screen {
     min-height: 80px;
     padding: 6px 10px;
-
     background: #c8d4c5;
     border: 3px solid #171a1e;
     border-radius: 5px;
-
     box-shadow:
         inset 0 3px 9px rgba(0,0,0,0.2),
         0 3px 5px rgba(0,0,0,0.3);
-
     color: #26352b;
     font-family: 'Roboto Mono', monospace;
-
     margin-bottom: 10px;
 }
 
@@ -97,7 +99,6 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-
     font-size: 10px;
     font-weight: 700;
 }
@@ -130,20 +131,16 @@ body {
 #resultDisplay {
     min-height: 35px;
     margin-top: 7px;
-
     text-align: right;
     font-size: 27px;
     font-weight: 700;
-
     overflow-wrap: anywhere;
 }
 
 .screen-footer {
     margin-top: 10px;
     padding-top: 6px;
-
     border-top: 1px solid rgba(38,53,43,0.25);
-
     font-size: 8px;
     letter-spacing: 1px;
 }
@@ -152,45 +149,39 @@ body {
 
 .key-label {
     margin: 17px 0 9px;
-
     color: #9ba5af;
     font-size: 8px;
     font-weight: 700;
     letter-spacing: 2px;
 }
 
-/* MEMORY BUtTONS */
+/* BUTTONS */
 
-.memory-buttons {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
-    margin-bottom: 10px;
-}
-
-.memory-buttons button {
-    height: 26px;
-    min-height: 26px;
-    border: 1px solid #555;
-    border-radius: 5px;
-    background: #454545;
-    color: #d8d8d8;
-    font-size: 9px;
-    font-weight: bold;
+button {
+    height: 33px;
+    min-height: 33px;
+    border: none;
+    border-radius: 6px;
     cursor: pointer;
-    transition: 0.2s;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow:
+        0 4px 0 rgba(0,0,0,0.35),
+        inset 0 1px 1px rgba(255,255,255,0.2);
+    transition: transform 0.12s ease, filter 0.12s ease;
 }
 
-.memory-buttons button:hover {
+button:hover {
     filter: brightness(1.13);
 }
 
-.memory-buttons button:active {
+button:active {
     transform: translateY(3px);
     box-shadow: 0 1px 0 rgba(0,0,0,0.3);
 }
 
-/* SCIENTIFIC FUNCTION KEYPADS */
+/* SCIENTIFIC FUNCTIONS */
 
 .function-buttons {
     display: grid;
@@ -209,20 +200,32 @@ body {
     background: #aeb6bd;
     font-size: 10px;
     font-weight: bold;
-    cursor: pointer;
-
-    transition:
-        transform 0.12s ease,
-        filter 0.12s ease;
 }
 
-.function-buttons button:hover {
-    filter: brightness(1.13);
+.function-key {
+    background: linear-gradient(#727e8b, #515d69);
+    color: white;
+    font-size: 13px;
 }
 
-.function-buttons button:active {
-    transform: translateY(3px);
-    box-shadow: 0 1px 0 rgba(0,0,0,0.3);
+/* MEMORY */
+
+.memory-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.memory-buttons button {
+    height: 26px;
+    min-height: 26px;
+    border: 1px solid #555;
+    border-radius: 5px;
+    background: #454545;
+    color: #d8d8d8;
+    font-size: 9px;
+    font-weight: bold;
 }
 
 /* MAIN KEYPAD */
@@ -233,70 +236,20 @@ body {
     gap: 5px;
 }
 
-button {
-    height: 33px;
-    min-height: 33px;
-    border: none;
-    border-radius: 6px;
-
-    cursor: pointer;
-
-    font-family: 'Inter', sans-serif;
-    font-size: 12px;
-    font-weight: 700;
-
-    box-shadow:
-        0 4px 0 rgba(0,0,0,0.35),
-        inset 0 1px 1px rgba(255,255,255,0.2);
-
-    transition:
-        transform 0.12s ease,
-        filter 0.12s ease;
-}
-
-button:hover {
-    filter: brightness(1.13);
-}
-
-button:active {
-    transform: translateY(3px);
-    box-shadow: 0 1px 0 rgba(0,0,0,0.3);
-}
-
-/* NUMBER KEYS */
-
 .number-key {
     background: linear-gradient(#f4f5f6, #d5d9dd);
     color: #20252b;
 }
-
-/* SCIENTIFIC / FUNCTION KEYS */
-
-.function-key {
-    background: linear-gradient(#727e8b, #515d69);
-    color: white;
-    font-size: 13px;
-}
-
-/* OPERATORS */
 
 .operator-key {
     background: linear-gradient(#aab5c0, #8795a3);
     color: #20252b;
 }
 
-/* CLEAR */
 .clear-key {
     background: linear-gradient(#d77b72, #a94f49);
     color: white;
-    font-size: 12px;
 }
-
-.clear-key:hover {
-    background: linear-gradient(#e38b82, #bd5b54);
-}
-
-/* DELETE */
 
 .delete-key {
     background: linear-gradient(#b96b68, #8c4848);
@@ -304,60 +257,9 @@ button:active {
     font-size: 11px;
 }
 
-/* ENTER */
-
 .equals-key {
     grid-column: span 4;
-    min-height: 48px;
-}
-
-/* FOOTER */
-
-.calculator-footer {
-    display: flex;
-    justify-content: space-between;
-
-    margin-top: 25px;
-    padding-top: 13px;
-
-    border-top: 1px solid rgba(255,255,255,0.1);
-
-    color: #aeb6bf;
-    font-size: 7px;
-    letter-spacing: 1px;
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 420px) {
-    .calculator {
-        padding: 20px 16px;
-        border-radius: 24px;
-    }
-
-    .buttons {
-        gap: 8px;
-    }
-
-    button {
-        height: 31px;
-        min-height: 31px;
-    }
-}
-
-/* FUNCTION */
-
-.fuction {
-    background: linear-gradient(#e8ebee, #cbd0d5);
-    color: #20252b;
-}
-
-.fuction:hover {
-    filter: brightness(1.12);
-}
-
-.fuction:active {
-    transform: translateY(3px);
+    min-height: 30px;
 }
 
 /* HISTORY */
@@ -370,21 +272,17 @@ button:active {
     height: 38px;
     margin-top: 15px;
     padding: 0 13px;
-
     background: linear-gradient(#687d91, #465665);
     color: white;
     font-size: 10px;
     letter-spacing: 1.5px;
 }
 
-/* HISTORY BACKDROP */
-
 .history-backdrop {
     position: fixed;
     inset: 0;
     z-index: 100;
-
-    background: rgba(0, 0, 0, 0.55);
+    background: rgba(0,0,0,0.55);
     opacity: 0;
     visibility: hidden;
     transition: 0.3s ease;
@@ -395,27 +293,20 @@ button:active {
     visibility: visible;
 }
 
-/* SLIDE-OUT HISTORY PANEL */
-
 .history-panel {
     position: fixed;
     top: 0;
     right: 0;
     z-index: 101;
-
     width: 340px;
     max-width: 90vw;
     height: 100vh;
-
     padding: 24px 20px;
     overflow-y: auto;
-
     background: linear-gradient(145deg, #343a43, #20242a);
     border-left: 1px solid #59616b;
-    box-shadow: -15px 0 40px rgba(0, 0, 0, 0.35);
-
+    box-shadow: -15px 0 40px rgba(0,0,0,0.35);
     color: #f0f2f4;
-
     transform: translateX(105%);
     transition: transform 0.3s ease;
 }
@@ -441,7 +332,6 @@ button:active {
     height: 32px;
     background: #515d69;
     color: white;
-    font-size: 13px;
 }
 
 .clear-history {
@@ -474,34 +364,10 @@ button:active {
     font-size: 9px;
 }
 
-/* SMALL SCREEN SUPPORT */
-
-@media (max-width: 420px) {
-    body {
-        padding: 15px 10px;
-    }
-
-    .calculator {
-        padding: 16px 13px;
-    }
-
-    .function-buttons {
-        gap: 5px;
-    }
-
-    .buttons {
-        gap: 6px;
-    }
-
-    .buttons button {
-        height: 38px;
-    }
-}
-
 /* GRAPHING MODE */
 
 .graph-section {
-    margin-top: 18px;
+    margin-top: 0;
 }
 
 .graph-controls {
@@ -510,7 +376,6 @@ button:active {
     gap: 7px;
     margin-bottom: 10px;
 }
-
 
 .graph-controls span {
     color: #d8d8d8;
@@ -552,7 +417,7 @@ button:active {
     font-size: 11px;
 }
 
-/* GRAPH ZOOM CONTROLS */
+/* GRAPH ZOOM */
 
 .graph-zoom-controls {
     display: flex;
@@ -567,72 +432,6 @@ button:active {
     background: #454b55;
     color: white;
     font-size: 11px;
-}
-
-.graph-zoom-controls button:hover {
-    filter: brightness(1.25);
-}
-
-/*COORDINATE FINDER*/
-.coordinate-input {
-    margin-top: 18px;
-    padding: 16px;
-    background: #20252d;
-    border: 1px solid #39414c;
-    border-radius: 10px;
-}
-
-.coordinate-input label {
-    margin: 17px 0 9px;
-
-    color: #9ba5af;
-    font-size: 8px;
-    font-weight: 700;
-    letter-spacing: 2px;
-}
-
-.coordinate-input-row span {
-    color: #ffffff;
-    font-weight: 600;
-}
-
-.coordinate-input-row input {
-    min-width: 0;
-    flex: 1;
-    height: 32px;
-    padding: 6px 9px;
-    border: 1px solid #555c65;
-    border-radius: 5px;
-    background: #171b20;
-    color: white;
-    font-family: 'Roboto Mono', monospace;
-}
-
-.coordinate-input-row input:focus {
-    border-color: #ffb5eb;
-}
-
-.coordinate-input-row button {
-    height: 32px;
-    min-height: 32px;
-    padding: 0 10px;
-    background: #a879ce;
-    color: white;
-    font-size: 10px;
-}
-
-.coordinate-input-row button:hover {
-    background: #c18ce8;
-}
-
-
-#coordinateResult {
-    margin: 17px 0 9px;
-
-    color: #9ba5af;
-    font-size: 8px;
-    font-weight: 700;
-    letter-spacing: 2px;
 }
 
 /* INTERSECTION FINDER */
@@ -655,10 +454,6 @@ button:active {
     letter-spacing: 1px;
 }
 
-#findIntersections:hover {
-    background: #c18ce8;
-}
-
 #intersectionResults {
     margin-top: 12px;
     color: #c7cbd1;
@@ -667,10 +462,68 @@ button:active {
     overflow-wrap: anywhere;
 }
 
-/*TABLE OF VALUES*/
+/* COORDINATE FINDER */
+
+.coordinate-input {
+    margin-top: 18px;
+    padding: 16px;
+    background: #20252d;
+    border: 1px solid #39414c;
+    border-radius: 10px;
+}
+
+.coordinate-input label {
+    display: block;
+    margin-bottom: 10px;
+    color: #9ba5af;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.coordinate-input-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.coordinate-input-row span {
+    color: white;
+    font-weight: 600;
+}
+
+.coordinate-input-row input {
+    min-width: 0;
+    flex: 1;
+    height: 32px;
+    padding: 6px 9px;
+    border: 1px solid #555c65;
+    border-radius: 5px;
+    background: #171b20;
+    color: white;
+    font-family: 'Roboto Mono', monospace;
+}
+
+.coordinate-input-row button {
+    height: 32px;
+    min-height: 32px;
+    padding: 0 10px;
+    background: #a879ce;
+    color: white;
+    font-size: 10px;
+}
+
+#coordinateResult {
+    margin-top: 12px;
+    color: #c7cbd1;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* TABLE OF VALUES */
 
 .value-table-section {
-    margin-top: 18px;
+    margin-top: 20px;
     padding: 15px;
     background: #20252d;
     border: 1px solid #39414c;
@@ -682,7 +535,7 @@ button:active {
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
-    margin-botton: 14px;
+    margin-bottom: 14px;
 }
 
 .table-settings label {
@@ -692,7 +545,7 @@ button:active {
 }
 
 .table-settings input {
-    width: 55px;
+    width: 65px;
     padding: 8px 5px;
     background: #171b20;
     border: 1px solid #555c65;
@@ -708,8 +561,9 @@ button:active {
 }
 
 .value-table-wrapper {
-    max-height: 250px;
-    overflow-y: auto;
+    width: 100%;
+    max-height: 280px;
+    overflow: auto;
 }
 
 #valueTable {
@@ -736,4 +590,58 @@ button:active {
 
 #valueTable td {
     color: #c7cbd1;
+}
+
+/* FOOTER */
+
+.calculator-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 22px;
+    padding-top: 13px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    color: #aeb6bf;
+    font-size: 7px;
+    letter-spacing: 1px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    body {
+        padding: 15px 10px;
+    }
+
+    .calculator {
+        width: 100%;
+        padding: 16px;
+    }
+
+    .workspace-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .calculator-column,
+    .workspace-column {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 420px) {
+    .calculator {
+        padding: 13px;
+    }
+
+    .calculator-column,
+    .workspace-column {
+        padding: 12px;
+    }
+
+    .buttons {
+        gap: 6px;
+    }
+
+    .buttons button {
+        height: 38px;
+    }
 }
