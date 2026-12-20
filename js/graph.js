@@ -14,6 +14,11 @@ const findXValue = document.getElementById("findXValue");
 const findPointButton = document.getElementById("findPointButton");
 const coordinateResult = document.getElementById("coordinateResult");
 
+const tableStart = document.getElementById("tableStart");
+const tableEnd = document.getElementById("tableEnd");
+const generateTableButton = document.getElementById("generateTable");
+const valueTableBody = document.querySelector("#valueTable tbody");
+
 if (
     !graphCanvas ||
     !graphExpression ||
@@ -683,6 +688,61 @@ if (
 
     graphCanvas.style.cursor = "grab";
     graphCanvas.style.touchAction = "none";
+
+    // TABLE OF VALUES
+
+    function generateValueTable() {
+        const firstExpression = graphExpression.value.trim();
+        const secondExpression = secondInput.value.trim();
+
+        const start = Number(tableStart.value);
+        const end = Number(tableEnd.value);
+
+        if (!firstExpression) {
+            valueTableBody.innerHTML =
+                '<tr><td colspan="3">Enter a first function.</td></tr>';
+            return;
+        }
+
+        if (
+            !Number.isFinite(start) ||
+            !Number.isFinite(end) ||
+            end < start ||
+            end - start > 100
+        ) {
+            valueTableBody.innerHTML =
+                '<tr><td colspan="3">Enter a valid range (maximum 100).</td></tr>';
+            return;
+        }
+
+        valueTableBody.innerHTML = "";
+
+        for (let x = start; x <= end; x++) {
+            const y1 = evaluateGraphExpression(firstExpression, x);
+
+            const y2 = secondExpression
+                ? evaluateGraphExpression(secondExpression, x)
+                : null;
+
+            const row = document.createElement("tr");
+
+            function formatValue(value) {
+                return Number.isFinite(value)
+                    ? Number(value.toFixed(6))
+                    : "Undefined";
+            }
+
+            row.innerHTML = `
+                <td>${x}</td>
+                <td>${formatValue(y1)}</td>
+                <td>${y2 === null ? "—" : formatValue(y2)}</td>
+            `;
+
+            valueTableBody.appendChild(row);
+        }
+    }
+
+    generateTableButton.addEventListener("click", generateValueTable);
 
     // INITIAL GRAPH
 

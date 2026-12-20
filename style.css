@@ -667,3 +667,73 @@ button:active {
     overflow-wrap: anywhere;
 }
 
+/*TABLE OF VALUES*/
+
+.value-table-section {
+    margin-top: 18px;
+    padding: 15px;
+    background: #20252d;
+    border: 1px solid #39414c;
+    border-radius: 10px;
+}
+
+.table-settings {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-botton: 14px;
+}
+
+.table-settings label {
+    color: #aeb6bd;
+    font-size: 9px;
+    font-weight: bold;
+}
+
+.table-settings input {
+    width: 55px;
+    padding: 8px 5px;
+    background: #171b20;
+    border: 1px solid #555c65;
+    border-radius: 5px;
+    color: white;
+}
+
+.table-settings button {
+    padding: 0 10px;
+    background: #a879ce;
+    color: white;
+    font-size: 9px;
+}
+
+.value-table-wrapper {
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+#valueTable {
+    width: 100%;
+    border-collapse: collapse;
+    color: #e8eaf0;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 11px;
+}
+
+#valueTable th,
+#valueTable td {
+    padding: 10px 6px;
+    text-align: center;
+    border-bottom: 1px solid #39414c;
+}
+
+#valueTable th {
+    color: #ffb5eb;
+    background: #292f38;
+    position: sticky;
+    top: 0;
+}
+
+#valueTable td {
+    color: #c7cbd1;
+}

@@ -209,6 +209,38 @@
             </p>
         </div>
 
+        <!--TABLE OF VALUES-->
+        <section class="value-table-section">
+            <div class="key-label">TABLE OF VALUES</div>
+
+            <div class="table-settings">
+                <label for="tableStart">START X</label>
+                <input type="number" id="tableStart" value="-5">
+
+                <label for="tableEnd">END X</label>
+                <input type="number" id="tableEnd" value="5">
+
+                <button id="generateTable" type="button">GENERATE TABLE</button>
+            </div>
+
+            <div class="value-table-wrapper">
+                <table id="valueTable">
+                    <thead>
+                        <tr>
+                            <th>X</th>
+                            <th>Y₁</th>
+                            <th>Y₂</th>
+                        </tr>
+                    </thead>
+                    <body>
+                        <tr>
+                            <td colspan="3">Generate a table to see values</td>
+                        </tr>
+                    </body>
+                </table>
+            </div>
+        </section>
+
         <footer class="calculator-footer">
             <span>KL-01</span>
             <span>VERSION 1.0</span>
