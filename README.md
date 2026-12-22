@@ -5,6 +5,7 @@ KL-01 is a scientific calculator built using HTML, CSS, and JavaScript. I create
 The goal was to make a calculator that is functional, easy to navigate, and useful for students working with different types of mathematical problems.
 
 **Features**
+
 *Scientific Calculator*
 - Basic arithmetic operations (addition, subtraction, multiplication, and division)
 - Scientific functions such as sine, cosine, and tangent
@@ -32,6 +33,7 @@ The goal was to make a calculator that is functional, easy to navigate, and usef
 *Some features may still be under development or require furthur testing.*
 
 **Technologies Used**
+
 HTML:   Structure and layout
 CSS:    Styling and responsive design
 JavaScript:     Calculator logic and interactions
@@ -39,27 +41,44 @@ HTML Canvas:    Graph rendering
 Git & Github:   Version control and project hosting
 
 **Getting Started**
+
 KL-01 runs in a web browser. No additional software or installation is required to use the calculator.
 Live demo website: https://whoisciel67-alt.github.io/scientific-calculator/
 
 **Structure**
+
 scientific-calculator/
+
 │
+
 ├── index.html
+
 ├── style.css
+
 │
+
 ├── js/
+
 │   ├── script.js
+
 │   ├── scientific.js
+
 │   ├── parser.js
+
 │   ├── history.js
+
 │   ├── memory.js
+
 │   └── graph.js
+
 │
+
 └── tests/
+
     └── calculator.test.js
 
 **Development Process**
+
 This project was developed step by step, starting with the basic calculator interface and gradually adding more advanced functions. Some of the main challenges during development included:
 - Creating a parser that can interpret mathematical expressions
 - Supporting scientific functions and different angle modes
@@ -71,6 +90,7 @@ This project was developed step by step, starting with the basic calculator inte
 Working on KL-01 helped me understand JavaScript logic, DOM manipulation, mathematical expressions, event handling, and debugging in a much more practical way.
 
 **Future Improvements**
+
 Some features I would like to improve or add in the future include:
 - More advaned graph analysis tools
 - Improved mathematical expression display
@@ -79,8 +99,11 @@ Some features I would like to improve or add in the future include:
 - Additional scientific functions
 
 **Author**
+
 Developed by Ciel (KL)
+
 Github: @whoisciel67-alt
 
 **Project Repository**
+
 https://github.com/whoisciel67-alt/scientific-calculator
