@@ -1,6 +1,6 @@
 ```**KL-01 - Scientific Graphing Calculator**```
 
-KL-01 is a scientific calculator built using HTML, CSS, and JavaScript. I created this project to explore how a physical scientific calculator could be recreated as a web application while addping graphing and other useful mathematical tools.
+KL-01 is a scientific calculator built using HTML, CSS, and JavaScript. I created this project to explore how a physical scientific calculator could be recreated as a web application while adding graphing and other useful mathematical tools.
 
 The goal was to make a calculator that is functional, easy to navigate, and useful for students working with different types of mathematical problems.
 
