@@ -44,7 +44,8 @@ Git & Github:   Version control and project hosting
 
 KL-01 runs in a web browser. No additional software or installation is required to use the calculator.
 
-Live demo website: 
+Live demo website:
+
     https://whoisciel67-alt.github.io/scientific-calculator/
 
 **Structure**
