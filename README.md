@@ -13,7 +13,7 @@ The goal was to make a calculator that is functional, easy to navigate, and usef
 - Degree (DEG) and Radian (RAD) modes
 - Natural mathematical expression input
 
-**Graphing Calculator**
+*Graphing Calculator*
 - Plot mathematical functions using expressions containing x
 - Display two functions on the same graph
 - Zoom in, zoom out, and reset the graph
