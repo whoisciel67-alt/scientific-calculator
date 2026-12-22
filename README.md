@@ -47,35 +47,22 @@ Live demo website: https://whoisciel67-alt.github.io/scientific-calculator/
 
 **Structure**
 
-scientific-calculator/
-
+`scientific-calculator/
 │
-
 ├── index.html
-
 ├── style.css
-
 │
-
 ├── js/
-
 │   ├── script.js
-
 │   ├── scientific.js
-
 │   ├── parser.js
-
 │   ├── history.js
-
 │   ├── memory.js
-
 │   └── graph.js
-
 │
-
 └── tests/
 
-    └── calculator.test.js
+    └── calculator.test.js`
 
 **Development Process**
 
